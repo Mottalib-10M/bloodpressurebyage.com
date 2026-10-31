@@ -254,7 +254,7 @@
    "note": "J Geriatr Cardiol 2025;22(1):1-149, PMC11937835 ; diagnostic à 140/90 sur trois jours différents ; domicile ≥ 135/85 sur 5 à 7 jours."
   },
   "jsh2019": {
-   "year": 2019,
+   "year": 2025,
    "region": "japan",
    "source": "jsh2019",
    "isolated": true,
@@ -334,7 +334,7 @@
      "level": 5
     }
    ],
-   "note": "Tableau JSH 2019 (Hypertens Res 2019;42:1235), lu dans Korean Circ J 2019 (PMC6875598). La JSH 2025 existe (Hypertens Res 2026;49:9) ; changement éventuel de classification non vérifié."
+   "note": "Tableau JSH 2019 (Hypertens Res 2019;42:1235), lu dans Korean Circ J 2019 (PMC6875598). JSH 2025 (Hypertens Res 2026;49:9, PMID 41476123) : classification au cabinet et à domicile inchangée, objectif < 130/80 à tout âge, < 125/75 à domicile, d’après Key highlights JSH2025 (Hypertens Res 2025;48:2500, doi 10.1038/s41440-025-02331-8), lu le 31/10/2026."
   },
   "who2021": {
    "year": 2021,
@@ -413,12 +413,12 @@
    }
   },
   "jsh2019": {
-   "url": "https://pubmed.ncbi.nlm.nih.gov/31375757/",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41476123/",
    "label": {
-    "en": "Japanese Society of Hypertension Guidelines for the Management of Hypertension, JSH 2019 (Hypertens Res 2019;42:1235)",
-    "es": "Guías de la Sociedad Japonesa de Hipertensión, JSH 2019 (Hypertens Res 2019;42:1235)",
-    "fr": "Recommandations de la Société japonaise d’hypertension, JSH 2019 (Hypertens Res 2019;42:1235)",
-    "de": "Leitlinie der Japanischen Hypertonie-Gesellschaft, JSH 2019 (Hypertens Res 2019;42:1235)"
+    "en": "Japanese Society of Hypertension Guidelines for the management of elevated blood pressure and hypertension 2025, JSH 2025 (Hypertens Res 2026;49:9), classification unchanged from JSH 2019",
+    "es": "Guías de la Sociedad Japonesa de Hipertensión para la presión elevada y la hipertensión, JSH 2025 (Hypertens Res 2026;49:9), clasificación sin cambios desde la JSH 2019",
+    "fr": "Recommandations de la Société japonaise d’hypertension sur la tension élevée et l’hypertension, JSH 2025 (Hypertens Res 2026;49:9), classification inchangée depuis la JSH 2019",
+    "de": "Leitlinie der Japanischen Hypertonie-Gesellschaft zu erhöhtem Blutdruck und Hypertonie, JSH 2025 (Hypertens Res 2026;49:9), Einteilung unverändert seit JSH 2019"
    }
   },
   "who2021": {
@@ -628,7 +628,7 @@
   "minAge": 1,
   "plus": 12,
   "source": "aap2017",
-  "note": "Tableau 6 de l’AAP 2017 (90e percentile au 5e percentile de taille), lu via MSD Manuals ; PAD des filles de 1 an : 54 (original, à relire) ou 57 (MSD). Tables 4 et 5 non reprises (non vérifiées).",
+  "note": "Tableau 6 de l’AAP 2017 (90e percentile au 5e percentile de taille). Les 24 valeurs recontrôlées le 31/10/2026 sur les tables 4 et 5 de l’article original (Pediatrics 2017;140:e20171904, épreuve reproduite par Connecticut Children’s, CLASP) : toutes conformes. Filles de 1 an : PAD 54 ; le 57 de MSD Manuals est une erreur de recopie.",
   "ceilings": {
    "elevated": [
     120,

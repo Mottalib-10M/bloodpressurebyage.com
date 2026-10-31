@@ -10,7 +10,7 @@ export const GUIDELINE_NAME: Record<string, L4> = {
   accaha: l('ACC/AHA 2017 (United States)', 'ACC/AHA 2017 (Estados Unidos)', 'ACC/AHA 2017 (États-Unis)', 'ACC/AHA 2017 (USA)'),
   nice: l('NICE NG136 (United Kingdom)', 'NICE NG136 (Reino Unido)', 'NICE NG136 (Royaume-Uni)', 'NICE NG136 (Vereinigtes Königreich)'),
   china2024: l('China 2024', 'China 2024', 'Chine 2024', 'China 2024'),
-  jsh2019: l('JSH 2019 (Japan)', 'JSH 2019 (Japón)', 'JSH 2019 (Japon)', 'JSH 2019 (Japan)'),
+  jsh2019: l('JSH 2025 (Japan)', 'JSH 2025 (Japón)', 'JSH 2025 (Japon)', 'JSH 2025 (Japan)'),
   who2021: l('WHO 2021 (worldwide)', 'OMS 2021 (mundial)', 'OMS 2021 (monde)', 'WHO 2021 (weltweit)'),
 };
 /** Short name, for narrow table columns. */
@@ -20,7 +20,7 @@ export const GUIDELINE_SHORT: Record<string, L4> = {
   accaha: l('ACC/AHA', 'ACC/AHA', 'ACC/AHA', 'ACC/AHA'),
   nice: l('NICE', 'NICE', 'NICE', 'NICE'),
   china2024: l('China 2024', 'China 2024', 'Chine 2024', 'China 2024'),
-  jsh2019: l('JSH 2019', 'JSH 2019', 'JSH 2019', 'JSH 2019'),
+  jsh2019: l('JSH 2025', 'JSH 2025', 'JSH 2025', 'JSH 2025'),
   who2021: l('WHO 2021', 'OMS 2021', 'OMS 2021', 'WHO 2021'),
 };
 
