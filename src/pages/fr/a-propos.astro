@@ -1,0 +1,35 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, AUTHOR_DESC, CONTACT_EMAIL } from '../../data/site-config';
+import { helpers } from '../../lib/helpers';
+import { profilePageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'fr';
+const h = helpers(lang);
+const path = route('about', lang);
+const n = h.GUIDELINE_IDS.length;
+const htn = h.lo('esh2023', 'grade1');
+const cm = (s: number, d: number) => `${h.dec(s / 10)}/${h.dec(d / 10)}`;
+const title = `Tension normale selon l’âge 2026 : qui publie ce site`;
+const description = `Tension normale selon l’âge, site publié en 2026 par Radif Partners, société indépendante établie en France : seuils sourcés, sans compte, rien à vendre.`;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'À propos', path }])]} breadcrumbs={[{ label: 'À propos' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>À propos de ce site</h1>
+    <p>{AUTHOR_DESC.fr}</p>
+    <h2>Pourquoi ce site existe</h2>
+    <p>Tapez « tension normale selon l’âge » et comparez les premiers résultats : l’un affirme qu’une tension de {cm(htn.s!, htn.d!)} est normale à 60 ans, l’autre qu’il s’agit déjà d’une hypertension, et aucun ne dit d’où viennent ses chiffres. La confusion a une cause simple : il n’existe pas une règle, mais plusieurs. L’Europe, les États-Unis, le Royaume-Uni, la Chine, le Japon et l’OMS publient chacun leur recommandation, et une même mesure change de nom selon le texte que l’on lit.</p>
+    <p>Ce site met les {n} recommandations côte à côte et applique chacune à votre propre mesure. Il sépare aussi deux choses que les tableaux en ligne confondent : les seuils, qui ne changent pas avec l’âge chez l’adulte, et les moyennes observées dans une enquête de population, qui augmentent avec les années. Chaque seuil renvoie au texte d’où il vient, et chaque moyenne à l’enquête qui l’a mesurée, avec son pays et ses années.</p>
+    <p>Il est écrit pour les lecteurs de France, de Belgique, de Suisse, du Québec et d’Afrique francophone. Les chiffres sont donnés en millimètres de mercure, comme sur les tensiomètres, avec leur équivalent en centimètres, « {cm(htn.s!, htn.d!)} » pour {h.mmHg(htn.s!, htn.d!)}, puisque c’est ainsi que beaucoup de soignants francophones les annoncent.</p>
+    <h2>Qui le publie</h2>
+    <p>Le site est publié par {AUTHOR_NAME}, une société établie en France qui conçoit des outils de référence fondés sur des règles publiées. Ce n’est ni un cabinet médical, ni un laboratoire, ni un fabricant d’appareils, et aucun médecin ne signe les pages : le site ne pose pas de diagnostic et ne donne aucun conseil de traitement. Il applique des seuils publiés par des sociétés savantes et des agences de santé, en les nommant. Rien n’y est vendu, aucun tensiomètre n’y est recommandé, aucune mesure saisie ne quitte votre navigateur.</p>
+    <LegalIdentity lang={lang} />
+    <h2>Sur quoi il s’appuie</h2>
+    <p>Les textes complets des recommandations ESC 2024 et ESH 2023, de la recommandation ACC/AHA 2017 et de sa mise à jour AHA/ACC 2025, de la recommandation NICE NG136, de la recommandation chinoise révisée en 2024, de la JSH 2019 japonaise, de la ligne directrice de l’OMS de 2021, de la recommandation de l’Académie américaine de pédiatrie de 2017 et, pour la grossesse, de l’ACOG et de NICE NG133. Les moyennes par âge et par sexe viennent d’une enquête nationale nommée sur la <a href={route('method', lang)}>page méthode</a>, qui détaille aussi ses limites.</p>
+    <h2>Ce qu’il ne fait pas</h2>
+    <p>Il n’estime pas le risque cardiovasculaire, qui dépend aussi du cholestérol, du tabac, du diabète et d’autres facteurs. Il ne fixe aucune cible de traitement : elle dépend de votre état de santé et se décide avec votre médecin. Il ne lit pas un enregistrement de MAPA sur 24 heures. La <a href={route('editorial', lang)}>charte éditoriale</a> explique comment les erreurs sont corrigées.</p>
+    <h2>Contact</h2>
+    <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, pour signaler une erreur ou proposer une source. Nous répondons aux questions sur un seuil ou une recommandation, pas sur vos propres mesures : votre médecin, votre infirmier, votre pharmacien ou votre sage-femme peuvent les regarder avec vous.</p>
+  </article>
+</PageLayout>

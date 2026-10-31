@@ -1,0 +1,51 @@
+import { definePage } from '../../lib/page-types';
+import { makeKit } from '../../lib/kit';
+import { table } from '../../lib/table';
+
+const K = makeKit('es', (a, b, c, d) => table(a, b, c, d, 'es'));
+const esh = (k: string) => K.lo('esh2023', k);
+const acc = (k: string) => K.lo('accaha', k);
+const esc = (k: string) => K.lo('esc2024', k);
+const US = { s: acc('elevated').s!, d: acc('stage1').d! };
+
+export default definePage({
+  slug: 'tension-arterial-normal',
+  nav: 'Tensión arterial normal',
+  card: 'Qué valores se consideran normales y por qué cada guía traza la línea en un sitio distinto.',
+  title: 'Tensión arterial normal 2026: valores según 7 guías',
+  description: 'Tensión arterial normal en 2026: por debajo de 120/80 en la guía de EE. UU., hasta 129/84 en la europea, y por qué el famoso 120/80 es un límite, no una meta.',
+  h1: 'Tensión arterial normal: los valores y quién los fija',
+  intro: 'Escriba su máxima y su mínima, su edad y su sexo: el verificador indica si la cifra es normal en cada una de las siete guías.',
+  resume: `La tensión arterial normal de un adulto, según la guía estadounidense ACC/AHA, es una máxima por debajo de ${K.num(US.s)} y una mínima por debajo de ${K.num(US.d)} mmHg, a cualquier edad. La Sociedad Europea de Hipertensión (ESH) usa una escala más fina: por debajo de ${K.mmHg(esh('normal').s!, esh('normal').d!)} la llama «óptima», entre ${K.range('esh2023', 'normal')} la sigue llamando «normal» y entre ${K.range('esh2023', 'highnormal')} la clasifica como «normal-alta». La Sociedad Europea de Cardiología (ESC), en su guía de 2024, evita la palabra normal y habla de presión «no elevada» por debajo de ${K.mmHg(esc('elevated').s!, esc('elevated').d!)}. Por eso una misma cifra puede leerse como normal en un documento y como elevada en otro. Ninguno de estos límites se mueve con la edad adulta: a los 30 y a los 75 años se aplican exactamente los mismos. Lo que confirma que su tensión está en valores normales no es una toma suelta, sino el promedio de varias mediciones en reposo, en días distintos, revisado por su médico.`,
+  faqs: [
+    { q: '¿120/80 es tensión normal o ya es alta?', a: `Depende de la guía. Para la ACC/AHA, ${K.mmHg(US.s, US.d)} es ${K.classify('accaha', US.s, US.d).name.toLowerCase()}, porque una mínima de ${K.num(US.d)} ya entra en su estadio 1. La ESH la llama ${K.classify('esh2023', US.s, US.d).name.toLowerCase()} y la ESC 2024 la considera ${K.classify('esc2024', US.s, US.d).name.toLowerCase()}. Para el NICE británico y la OMS queda ${K.classify('who2021', US.s, US.d).name.toLowerCase()}. Ninguna de estas palabras es un diagnóstico.` },
+    { q: '¿Por qué en España se dice tensión y en México presión arterial?', a: `Es una costumbre del idioma, no una diferencia médica. En España se oye más «tensión arterial» y en México, Colombia, Argentina o Chile suele decirse «presión arterial». Las dos expresiones nombran la misma medida, en milímetros de mercurio, con los mismos límites: la guía que siga su médico no depende de la palabra que use, y este sitio emplea ambas.` },
+    { q: '¿Existe una tensión arterial ideal?', a: `Ninguna de las siete guías usa la palabra ideal. Lo más parecido es la categoría «óptima» de la ESH, por debajo de ${K.mmHg(esh('normal').s!, esh('normal').d!)}. Por debajo de ${K.mmHg(K.LOW.s, K.LOW.d)} el NHS ya habla de presión baja, aunque sin síntomas suele ser inofensiva. Entre esos dos puntos hay un margen amplio en el que cada persona tiene su propio valor habitual.` },
+    { q: '¿Tener la mínima en 85 es normal?', a: `Con una máxima normal y una mínima de 85, la clasificación cambia según la guía: ${K.classify('accaha', 115, 85).name.toLowerCase()} para la ACC/AHA, ${K.classify('esh2023', 115, 85).name.toLowerCase()} para la ESH, ${K.classify('esc2024', 115, 85).name.toLowerCase()} para la ESC 2024 y ${K.classify('nice', 115, 85).name.toLowerCase()} para el NICE. La mínima cuenta tanto como la máxima: basta una de las dos para subir de categoría.` },
+  ],
+  body: (h) => `
+<h2>Tensión o presión: dos nombres para la misma cifra</h2>
+<p>En una consulta de Sevilla le dirán que tiene «la tensión bien»; en Guadalajara o en Medellín, que su «presión está normal». Hablan de lo mismo: la fuerza con que la sangre empuja las paredes de las arterias, medida en milímetros de mercurio. Lo que cambia de un país a otro no es la palabra sino la guía clínica que el médico tiene en la mesa, y esas guías no coinciden en dónde termina lo normal. La ACC/AHA de Estados Unidos marca el límite en ${h.num(US.s)} de máxima y ${h.num(US.d)} de mínima; la ESH europea admite como normal hasta ${h.mmHg(esh('highnormal').s! - 1, esh('highnormal').d! - 1)}; el NICE británico y la OMS solo distinguen entre «por debajo del umbral» e hipertensión, que empieza en ${h.mmHg(h.lo('who2021', 'hypertension').s!, h.lo('who2021', 'hypertension').d!)}.</p>
+${h.mini('bp', { t: '¿Su tensión es normal en cada guía?', p: ['s', 'd'], d: { s: 126, d: 82, age: 50 } })}
+<p>El verificador de arriba aplica las siete escalas a la vez. Pruebe con una cifra frecuente en un control de empresa, por ejemplo ${h.mmHg(126, 82)}: verá que la etiqueta salta de «normal» a «elevada» o a «estadio 1» sin que la medición haya cambiado.</p>
+<h2>Los valores normales, guía por guía</h2>
+<p>La tabla recoge la categoría más baja de cada guía, la que un médico describiría como normal, y el punto en que cada una empieza a hablar de hipertensión. Las cifras son de consulta: tomadas por un profesional tras unos minutos sentado.</p>
+${h.compareTable('Dónde sitúa cada guía la normalidad y la hipertensión (máxima / mínima, mmHg)')}
+<p>Hay una conjunción que explica casi todas las dudas: «y». Para estar en la categoría normal, la máxima y la mínima tienen que quedar las dos por debajo del límite. Una persona con ${h.mmHg(112, 84)} tiene la máxima impecable, pero para la guía estadounidense su mínima ya cae en ${h.classify('accaha', 112, 84).name.toLowerCase()}. Todas las guías aplican la misma regla: la cifra más alta de las dos decide la categoría.</p>
+<h3>Óptima, normal y normal-alta: la escalera europea</h3>
+<p>Muchos tensiómetros de farmacia y muchos informes de atención primaria en Europa todavía usan los seis peldaños de la ESH. Óptima y normal se consideran saludables; normal-alta es el escalón en el que suelen empezar los consejos sobre sal, peso, alcohol y ejercicio, sin medicación por la cifra sola.</p>
+${h.glTable('esh2023', 'Categorías ESH 2023 (mediciones en consulta, mmHg)')}
+<p>La ESC, en 2024, comprimió esa escalera en tres grupos y bajó la mínima de su grupo inferior a ${h.num(esc('elevated').d!)}: con ${h.mmHg(118, 74)}, la ESH diría ${h.classify('esh2023', 118, 74).name.toLowerCase()} y la ESC, ${h.classify('esc2024', 118, 74).name.toLowerCase()}. No es una contradicción: la ESC quiso señalar antes a quienes pueden beneficiarse de cambios de hábitos.</p>
+<h2>Por qué 120/80 es una frontera y no un objetivo</h2>
+<p>La cifra «120/80» circula como si fuera la tensión perfecta, y no lo es. Las guías la usan como frontera entre categorías porque el riesgo de ictus y de infarto que describen los estudios de población crece de forma continua con la presión, sin un salto brusco en ningún punto. Un comité tiene que elegir dónde poner las rayas, y cada comité pesó de forma distinta el beneficio de actuar antes frente al coste de etiquetar a más personas.</p>
+<p>De ahí una consecuencia práctica: quien tiene ${h.mmHg(108, 66)} no está «mejor» por tener diez puntos menos que su vecino con ${h.mmHg(118, 76)}. Ambas cifras son normales en las siete guías. Bajar de un valor normal no es una meta que alguna guía proponga.</p>
+${h.box('Una cifra normal se toma en condiciones normales', `<p>Cinco minutos sentado, espalda apoyada, pies en el suelo, brazo a la altura del corazón y manguito sobre la piel. Sin hablar, sin café ni tabaco en la media hora previa. Dos tomas separadas por un minuto, y se anota el promedio. La página sobre ${h.a('home-measurement', 'medir la presión en casa')} detalla el método de varios días.</p>`)}
+<h2>Valores normales en la consulta, en casa y en la farmacia</h2>
+<p>Todos los límites anteriores son de consulta. En casa, tranquilo, la tensión suele salir más baja, y por eso las guías usan umbrales domiciliarios menores: para la ESC 2024, un promedio en casa de ${h.mmHg(h.lo('esc2024', 'hypertension', true).s!, h.lo('esc2024', 'hypertension', true).d!)} o más ya cuenta como hipertensión, frente a ${h.mmHg(esc('hypertension').s!, esc('hypertension').d!)} en la consulta. El aparato de la farmacia queda a medio camino: se llega andando, hay gente alrededor y una sola lectura vale poco.</p>
+<p>También ocurre lo contrario. Hay personas con cifras normales en casa y altas ante el médico, lo que se llama hipertensión de bata blanca, y otras normales en la consulta y altas en casa o de noche, la hipertensión enmascarada. Un valor normal en la consulta tranquiliza de verdad cuando las mediciones de casa dicen lo mismo.</p>
+<h2>Lo que un valor normal no le dice</h2>
+<p>Estar en la categoría normal de todas las guías significa que la presión, por sí sola, no es motivo para hablar de tratamiento. No significa que el riesgo cardiovascular sea bajo: también cuentan el colesterol, la diabetes, el tabaco, el riñón y los antecedentes familiares, y eso lo valora su médico con una calculadora de riesgo que este sitio no ofrece. Tampoco asegura nada sobre la próxima lectura, porque la tensión sube con el esfuerzo, los nervios, el frío o la vejiga llena, y baja durante el sueño.</p>
+<p>Las cifras de referencia son iguales para mujeres y hombres; lo que cambia son los promedios de cada grupo, que verá en las páginas de ${h.a('women', 'presión arterial en mujeres')} y de ${h.a('men', 'presión arterial en hombres')}. Si quiere entender qué representa cada número del aparato, la página de ${h.a('readings', 'valores de presión arterial')} explica la máxima, la mínima y la presión de pulso. Y si su cifra ya supera los límites de esta tabla, la página de ${h.a('high', 'presión arterial alta')} repasa los grados y cuándo consultar.</p>
+<p>Fuentes: ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('accaha2017')}; ${h.src('who2021')}; ${h.src('nhs-test')}.</p>
+`,
+});

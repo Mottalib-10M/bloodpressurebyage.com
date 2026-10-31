@@ -1,0 +1,55 @@
+import { definePage } from '../../lib/page-types';
+import { makeKit } from '../../lib/kit';
+import { table } from '../../lib/table';
+
+const K = makeKit('fr', (a, b, c, d) => table(a, b, c, d, 'fr'));
+const esh = (k: string) => K.lo('esh2023', k);
+const acc = (k: string) => K.lo('accaha', k);
+const esc = (k: string) => K.lo('esc2024', k);
+/** Écriture française en centimètres de mercure : 120/80 mmHg devient « 12/8 ». */
+const cm = (s: number, d: number) => `${K.dec(s / 10)}/${K.dec(d / 10)}`;
+
+export default definePage({
+  slug: 'tension-arterielle-normale',
+  nav: 'Tension artérielle normale',
+  card: 'Les valeurs normales en mmHg et en 12/8, catégorie par catégorie, et ce qui les fait sortir de la norme.',
+  title: `Tension artérielle normale 2026 : valeurs, ${cm(acc('elevated').s!, acc('stage1').d!)} et ${cm(acc('stage1').s!, acc('stage1').d!)}`,
+  description: `Tension artérielle normale en 2026 : moins de ${cm(acc('elevated').s!, acc('stage1').d!)} aux États-Unis, jusqu’à ${cm(esh('highnormal').s! - 1, esh('highnormal').d! - 1)} en Europe, normale haute à ${cm(esh('highnormal').s!, esh('highnormal').d!)}. Les valeurs lues en mmHg et en cmHg.`,
+  h1: 'Tension artérielle normale : les valeurs, en mmHg comme en « 12/8 »',
+  intro: 'Saisissez la systolique et la diastolique de votre tensiomètre, votre âge et votre sexe : chaque recommandation affiche sa catégorie.',
+  resume: `Une tension artérielle est dite normale chez l’adulte quand la systolique reste sous ${acc('elevated').s} mmHg et la diastolique sous ${acc('stage1').d} mmHg, ce que l’on écrit en France « ${cm(acc('elevated').s!, acc('stage1').d!)} » en comptant en centimètres de mercure. C’est la limite de la recommandation américaine ACC/AHA. La Société européenne d’hypertension (ESH 2023) est un peu plus large : sous ${cm(esh('normal').s!, esh('normal').d!)} la tension est optimale, de ${K.range('esh2023', 'normal')} mmHg elle reste normale, et de ${K.range('esh2023', 'highnormal')} mmHg on parle de normale haute, soit ${cm(esh('highnormal').s!, esh('highnormal').d!)} à un peu moins de ${cm(esh('grade1').s!, esh('grade1').d!)}. L’hypertension commence à ${cm(esh('grade1').s!, esh('grade1').d!)} au cabinet pour l’ESC, l’ESH, NICE, la Chine, le Japon et l’OMS, à ${cm(acc('stage1').s!, acc('stage1').d!)} pour l’ACC/AHA. Ces seuils sont les mêmes à 25 et à 75 ans. Une seule mesure ne suffit pas à dire qu’une tension est normale ou non : le médecin s’appuie sur plusieurs mesures, prises au repos, à des jours différents.`,
+  faqs: [
+    { q: 'Une tension de 13/8, c’est normal ?', a: `${K.mmHg(130, 80)} n’a pas le même nom partout. Pour l’ESH 2023, c’est ${K.classify('esh2023', 130, 80).name.toLowerCase()}, la marche juste sous l’hypertension. Pour l’ACC/AHA américaine, c’est déjà ${K.classify('accaha', 130, 80).name.toLowerCase()}, car ${acc('stage1').s} de systolique ouvre ce stade. L’OMS et NICE la classent ${K.classify('who2021', 130, 80).name.toLowerCase()}. Rien d’alarmant sur une mesure isolée, mais une moyenne à ce niveau mérite d’en parler au médecin.` },
+    { q: 'Que veut dire 12/8 sur un carnet de santé ?', a: `C’est une tension notée en centimètres de mercure : 12 pour ${K.num(120)} mmHg de systolique, 8 pour ${K.num(80)} mmHg de diastolique. Les tensiomètres et les recommandations affichent des millimètres, les soignants francophones disent souvent des centimètres. Pour passer de l’un à l’autre, on divise ou on multiplie par dix : ${K.mmHg(135, 85)} se dit « ${cm(135, 85)} ».` },
+    { q: 'La tension normale est-elle la même au réveil et le soir ?', a: `Les seuils ne changent pas, la tension si. Elle baisse pendant le sommeil, remonte au réveil et varie au fil de la journée avec l’effort, le stress ou un café. C’est pour cela que l’automesure européenne demande des mesures matin et soir pendant ${K.P.homeProtocol.days.min} à ${K.P.homeProtocol.days.max} jours, puis une moyenne, plutôt qu’une valeur prise au hasard.` },
+    { q: 'Ma tension est normale mais je prends un traitement, que faut-il en conclure ?', a: `Une tension normale sous traitement montre que la prise en charge fonctionne, pas que l’hypertension a disparu. Les catégories de ce site décrivent une mesure, pas l’état de santé d’une personne traitée, dont la cible est fixée avec le médecin. Ne modifiez ni n’arrêtez un traitement sur la foi d’une bonne mesure : parlez-en d’abord au médecin ou au pharmacien.` },
+  ],
+  body: (h) => {
+    const c = (s: number, d: number) => `${h.dec(s / 10)}/${h.dec(d / 10)}`;
+    const e = (k: string) => h.lo('esh2023', k);
+    const a = (k: string) => h.lo('accaha', k);
+    return `
+<h2>Deux façons d’écrire la même tension</h2>
+<p>Un tensiomètre affiche deux nombres en millimètres de mercure, par exemple ${h.mmHg(118, 76)}. Au cabinet, en pharmacie ou à la maison, on entend pourtant « onze-huit » ou « douze-huit ». Ce n’est pas une autre mesure : c’est la même pression exprimée en centimètres, l’unité des anciens appareils à colonne de mercure. Pour convertir, il suffit de déplacer la virgule d’un rang. Ce site écrit toujours les seuils en mmHg, comme les recommandations, et donne l’équivalent en centimètres quand il aide à lire un carnet de santé ou une ordonnance.</p>
+<p>La conversion a un piège : l’arrondi. Une mesure de ${h.mmHg(128, 84)} devient « ${c(128, 84)} », que beaucoup arrondissent en « 13/8 ». Or ces quelques millimètres suffisent parfois à changer de catégorie. Notez donc les valeurs exactes affichées par l’appareil plutôt que leur version arrondie, surtout si vous les montrez à un médecin.</p>
+${h.mini('bp', { t: 'Votre tension est-elle normale pour chaque recommandation ?', p: ['s', 'd'], d: { s: 126, d: 82, age: 50 } })}
+<h2>Les valeurs normales, marche par marche</h2>
+<p>La recommandation européenne la plus utilisée par les médecins francophones, celle de l’ESH, découpe la zone saine en trois marches avant l’hypertension. Sous ${c(e('normal').s!, e('normal').d!)}, la tension est optimale. Entre ${c(e('normal').s!, e('normal').d!)} et ${c(e('highnormal').s! - 1, e('highnormal').d! - 1)}, elle est normale. Entre ${c(e('highnormal').s!, e('highnormal').d!)} et ${c(e('grade1').s! - 1, e('grade1').d! - 1)}, elle est normale haute, une zone où l’on surveille sans parler de maladie. Le seuil de l’hypertension, ${c(e('grade1').s!, e('grade1').d!)}, est le même pour l’ESC, NICE, la Chine, le Japon et l’OMS : c’est le chiffre que la plupart des médecins francophones ont en tête quand ils parlent d’HTA.</p>
+${h.glTable('esh2023', 'Catégories de l’ESH 2023, mesure au cabinet (mmHg)')}
+<p>La Société européenne de cardiologie a simplifié l’échelle en 2024 et a retiré le mot « normale ». Elle parle de pression ${h.cat('esc2024', 'nonelevated').toLowerCase()} sous ${h.mmHg(h.lo('esc2024', 'elevated').s!, h.lo('esc2024', 'elevated').d!)}, puis de pression ${h.cat('esc2024', 'elevated').toLowerCase()} jusqu’à l’hypertension. La borne de ${h.lo('esc2024', 'elevated').d} pour la diastolique surprend : une tension de ${c(118, 74)} est donc déjà ${h.classify('esc2024', 118, 74).name.toLowerCase()} pour l’ESC, alors qu’elle est ${h.classify('esh2023', 118, 74).name.toLowerCase()} pour l’ESH.</p>
+<h3>Le cas américain, plus strict</h3>
+<p>L’ACC/AHA, reprise à l’identique par la recommandation AHA/ACC 2025, ne connaît qu’une marche normale : moins de ${a('elevated').s} et moins de ${a('stage1').d}. De ${h.range('accaha', 'elevated')} mmHg, la tension est ${h.cat('accaha', 'elevated').toLowerCase()} ; dès ${c(a('stage1').s!, a('stage1').d!)}, c’est une ${h.cat('accaha', 'stage1').toLowerCase()}. Un lecteur québécois ou belge qui lit un site américain trouvera donc un vocabulaire plus alarmant pour les mêmes chiffres. Le ${h.a('guidelines', 'comparatif des sept recommandations')} détaille ces écarts.</p>
+<h2>Pourquoi un seul chiffre suffit à sortir de la norme</h2>
+<p>Toutes les recommandations appliquent la même règle : la mesure prend la catégorie la plus haute atteinte par l’un des deux chiffres. Une tension de ${h.mmHg(116, 86)}, soit « ${c(116, 86)} », a une systolique optimale, mais sa diastolique la place en ${h.classify('esh2023', 116, 86).name.toLowerCase()} selon l’ESH. À l’inverse, ${h.mmHg(142, 72)} reste une hypertension malgré un petit chiffre bas : l’ESH la nomme ${h.classify('esh2023', 142, 72).name.toLowerCase()}, avec une mention de forme systolique isolée, fréquente après la cinquantaine.</p>
+${h.readingTable(116, 86, 'Une diastolique haute avec une systolique basse : 116/86 mmHg selon les sept recommandations')}
+<h2>Normale au cabinet, normale à la maison</h2>
+<p>Les valeurs ci-dessus valent pour une mesure prise par un soignant après quelques minutes assis. Chez soi, détendu, on obtient en général des chiffres plus bas, et les seuils sont abaissés en conséquence : l’hypertension commence à ${c(h.lo('esh2023', 'grade1', true).s!, h.lo('esh2023', 'grade1', true).d!)} en automesure pour l’ESH, l’ESC, NICE et la Chine. Une moyenne de ${h.mmHg(137, 84)} sur une semaine à la maison n’est donc pas normale, même si elle le serait au cabinet. La page ${h.a('home-measurement', 'automesure')} décrit la méthode, et la ${h.a('readings', 'lecture des deux chiffres')} explique ce que mesurent la systolique et la diastolique.</p>
+<p>Il arrive aussi que la tension soit normale chez soi et haute au cabinet, l’effet blouse blanche, ou l’inverse, l’hypertension masquée. Le médecin peut alors proposer une MAPA, l’enregistrement sur 24 heures, qui tranche. Une valeur normale n’a de poids que si les deux lieux de mesure racontent la même histoire.</p>
+<h2>Une tension normale ne dit pas tout</h2>
+<p>Être dans la zone normale de toutes les recommandations signifie qu’aucun traitement ne se discute pour la tension seule. Cela ne dit rien du cholestérol, du tabac, du diabète, des reins ou des antécédents familiaux, qui pèsent autant dans le risque cardiovasculaire. Cela ne dit pas non plus que la tension restera là : la moyenne de la population monte avec les années, surtout pour la systolique.</p>
+<p>Un contrôle régulier reste donc utile, plus souvent à partir de la quarantaine, pendant une grossesse, ou en cas de diabète ou de maladie rénale. Les femmes et les hommes ont les mêmes seuils mais pas les mêmes moyennes, comme le montrent les pages ${h.a('women', 'tension normale femme')} et ${h.a('men', 'tension normale homme')}. Une tension sous ${h.mmHg(h.LOW.s, h.LOW.d)}, au contraire, se lit sur la page ${h.a('low', 'tension basse')}.</p>
+${h.box('Une mesure qui se compare à ces seuils', `<p>Asseyez-vous ${h.num(h.P.homeProtocol.restMinutes)} minutes, dos appuyé, pieds à plat, bras posé à hauteur du cœur, brassard sur la peau nue. Évitez café, tabac et effort dans les ${h.num(h.P.homeProtocol.avoidMinutes)} minutes qui précèdent, ne parlez pas, prenez ${h.num(h.P.homeProtocol.perSession)} mesures à une ou deux minutes d’écart et gardez la moyenne.</p>`)}
+<p>Sources : ${h.src('esh2023')} ; ${h.src('esc2024')} ; ${h.src('accaha2017')} ; ${h.src('who2021')}.</p>
+`;
+  },
+});

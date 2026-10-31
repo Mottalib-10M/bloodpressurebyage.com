@@ -1,0 +1,54 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { helpers, sourceOf } from '../../lib/helpers';
+import { webPageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'es';
+const h = helpers(lang);
+const path = route('method', lang);
+const title = 'Método para clasificar la presión arterial 2026: fuentes';
+const description = 'Método para clasificar la presión arterial en 2026: el origen de cada umbral de las siete guías, la regla de la cifra más alta, casa, niños, embarazo y límites.';
+const lo = (g: string, k: string, home = false) => h.lo(g, k, home);
+const mm = (p: { s: number | null; d: number | null }) => h.mmHg(p.s!, p.d!);
+const C = h.CHILD.P;
+const AM = h.P.adultMeans;
+const HP = h.P.homeProtocol;
+const PG = h.P.pregnancy;
+const keys = ['esc2024', 'esh2023', 'accaha2017', 'aha2025', 'nice', 'china2024', 'jsh2019', 'who2021', 'aap2017', 'acog', 'nice-ng133', 'nhs-low', 'ortho-consensus', 'survey', 'prevalence', 'cdc-measure'];
+const sources = keys.map((k) => sourceOf(k, lang));
+const html = `
+<p>El verificador que encabeza cada página hace una sola cosa: toma la máxima y la mínima de una medición y las sitúa en las categorías de siete guías publicadas. Aquí se explica de dónde sale cada umbral, qué reglas aplica el verificador, cómo se ha comprobado y qué deja en manos de su médico. Los umbrales se leyeron en los textos de las guías y se revisaron por última vez el ${h.day(h.P.retrieved_at)}. Están guardados en un único archivo de datos, y todas las cifras del sitio se leen de ese archivo en lugar de escribirse a mano en las páginas.</p>
+<h2>Las siete guías de adultos</h2>
+<p>Cada guía se aplica tal como la publicaron sus autores, para mediciones en consulta en adultos y con sus propios nombres de categoría.</p>
+<ul>
+<li><strong>${h.gl('esc2024')}</strong>: no elevada por debajo de ${mm(lo('esc2024', 'elevated'))}, elevada hasta el umbral, hipertensión desde ${mm(lo('esc2024', 'hypertension'))}. ${h.src('esc2024')}.</li>
+<li><strong>${h.gl('esh2023')}</strong>: óptima, normal y normal-alta, y después grados 1 a 3, de ${mm(lo('esh2023', 'grade1'))} a ${mm(lo('esh2023', 'grade3'))}. ${h.src('esh2023')}.</li>
+<li><strong>${h.gl('accaha')}</strong>: normal; elevada desde una máxima de ${h.num(lo('accaha', 'elevated').s!)}; estadio 1 desde ${mm(lo('accaha', 'stage1'))}; estadio 2 desde ${mm(lo('accaha', 'stage2'))}. La actualización AHA/ACC de 2025 mantuvo estas categorías y llama grave a la presión por encima de ${mm(lo('accaha', 'severe'))}. ${h.src('accaha2017')}; ${h.src('aha2025')}.</li>
+<li><strong>${h.gl('nice')}</strong>: estadio 1 desde ${mm(lo('nice', 'stage1'))}, estadio 2 desde ${mm(lo('nice', 'stage2'))}, grave desde una máxima de ${h.num(lo('nice', 'severe').s!)} o una mínima de ${h.num(lo('nice', 'severe').d!)}. ${h.src('nice')}.</li>
+<li><strong>${h.gl('china2024')}</strong>: normal; normal-alta desde ${h.num(lo('china2024', 'highnormal').s!)} de máxima o ${h.num(lo('china2024', 'highnormal').d!)} de mínima; grados 1 a 3 desde ${mm(lo('china2024', 'grade1'))}. ${h.src('china2024')}.</li>
+<li><strong>${h.gl('jsh2019')}</strong>: normal, normal-alta y elevada, y después grados I a III desde ${mm(lo('jsh2019', 'grade1'))}. Existe ya una guía JSH 2025; el sitio conserva la clasificación de 2019, la que ha verificado, hasta poder comprobar el cuadro nuevo. ${h.src('jsh2019')}.</li>
+<li><strong>${h.gl('who2021')}</strong>: hipertensión desde ${mm(lo('who2021', 'hypertension'))}, confirmada en dos días distintos, sin escala de grados. ${h.src('who2021')}.</li>
+</ul>
+<h2>Las reglas que aplica el verificador</h2>
+<p><strong>Decide la cifra más alta.</strong> La máxima y la mínima se sitúan por separado en cada escala, y la medición recibe la categoría más alta de las dos. Las siete guías escriben esta regla. Cuando solo la máxima llega a una categoría de hipertensión, el resultado indica hipertensión sistólica aislada en las guías que le dan ese nombre.</p>
+<p><strong>Un límite pertenece a la categoría de arriba.</strong> Una cifra que cae justo en un límite inferior, como ${mm(lo('esh2023', 'grade1'))} en la ESH, se clasifica en la categoría superior, porque las guías escriben sus límites como «o más». La única excepción es el nivel grave estadounidense, definido como estrictamente por encima de ${mm(lo('accaha', 'severe'))}, y el verificador la reproduce.</p>
+<p><strong>La consulta y la casa no se mezclan.</strong> Las medias tomadas en casa se comparan con los umbrales domiciliarios de las guías que los publican: ${mm(lo('esc2024', 'hypertension', true))} para la hipertensión en la ESC, la ESH, el NICE y la guía china, y una escala domiciliaria completa en la JSH 2019. No se aplica ninguna tabla domiciliaria estadounidense, porque no se ha podido verificar en la forma que usa el sitio. La rutina de medición en casa sigue a la ESC 2024 y a los CDC: ${h.num(HP.restMinutes)} minutos de reposo, ${h.num(HP.perSession)} tomas separadas por ${h.num(HP.gapMinutes[0])} a ${h.num(HP.gapMinutes[1])} minutos, mañana y noche, durante ${h.num(HP.days.min)} a ${h.num(HP.days.max)} días. ${h.src('cdc-measure')}.</p>
+<p><strong>Las cifras muy altas y las bajas se señalan.</strong> Desde ${h.mmHg(h.P.urgent.s, h.P.urgent.d)}, el resultado aconseja repetir la toma y llamar a urgencias si la cifra se mantiene o se acompaña de signos de alarma. Por debajo de ${h.mmHg(h.LOW.s, h.LOW.d)}, el límite que usa el NHS británico, la medición se describe como baja. ${h.src('nhs-low')}. La bajada al ponerse de pie se compara con la definición de consenso de la hipotensión ortostática: ${h.num(h.ORTHO.s)} mmHg de máxima o ${h.num(h.ORTHO.d)} de mínima en los ${h.num(h.ORTHO.minutes)} minutos siguientes. ${h.src('ortho-consensus')}.</p>
+<h2>Niños y embarazo</h2>
+<p>Por debajo de los ${h.num(h.AAP_ADULT_AGE)} años, el verificador pasa a la guía de 2017 de la Academia Americana de Pediatría. La AAP clasifica a los niños con percentiles que dependen de la edad, el sexo y la estatura; el sitio no reproduce esas tablas por talla, que no ha verificado. Usa la tabla de cribado de la AAP (tabla 6), calculada para la estatura más baja, de modo que una cifra por debajo de ella es normal con cualquier talla, y los límites fijos de las definiciones: al menos estadio 1 desde ${h.mmHg(C.ceilings.stage1[0], C.ceilings.stage1[1])} y estadio 2 desde ${h.mmHg(C.ceilings.stage2[0], C.ceilings.stage2[1])}, con cualquier estatura. Entre ambos, el resultado dice que la categoría depende de la talla. Desde los ${h.num(h.AAP_ADULT_AGE)} años se aplican los umbrales fijos de la AAP para adolescentes. ${h.src('aap2017')}.</p>
+<p>En el embarazo, la cifra se compara con los umbrales que comparten el ACOG y el NICE NG133: hipertensión desde ${h.mmHg(PG.htn.s, PG.htn.d)}, rango grave desde ${h.mmHg(PG.severe.s, PG.severe.d)}, con cualquiera de los dos valores, y la semana ${h.num(PG.weeks)} como frontera entre hipertensión crónica y gestacional. El verificador no puede analizar la orina ni la sangre, así que nunca habla de preeclampsia: dice cuándo una cifra pide atención el mismo día. ${h.src('acog')}; ${h.src('nice-ng133')}.</p>
+<h2>Las medias por edad y sus límites</h2>
+<p>Las medias por edad y sexo tienen una sola fuente: el informe de los CDC sobre la encuesta ${AM.survey}, en la que un médico midió hasta tres veces a adultos de Estados Unidos. Se dan solo en tres franjas, la última abierta desde los ${h.num(h.MEANS[h.MEANS.length - 1].from)} años, y son datos antiguos. No hemos encontrado un desglose público más reciente por edad y sexo con un método publicado, y hemos preferido no inventar franjas más finas ni tomar cifras de tablas que no citan nada. Tampoco tenemos medias verificadas para España ni para los países de América Latina. La proporción de adultos con hipertensión por edad procede de otro informe de los CDC, de 2021 a 2023, y usa la definición estadounidense. ${h.src('survey')}; ${h.src('prevalence')}.</p>
+<h2>Cómo se comprueba el verificador</h2>
+<p>Unas pruebas automáticas se ejecutan sobre el mismo archivo de datos que alimenta las páginas. En cada una de las siete guías, tanto en la escala de consulta como en la domiciliaria, cada límite inferior se prueba justo en el límite y un mmHg por debajo, por separado para la máxima y para la mínima, y se comprueba que las categorías suben en orden y tienen nombre en los cuatro idiomas del sitio. Las tablas publicadas se contrastan como tales: por ejemplo, que ${h.mmHg(135, 85)} sea ${h.classify('accaha', 135, 85).name.toLowerCase()} para la ACC/AHA y quede por debajo de la hipertensión en todas las demás, o que los valores de cribado de la AAP coincidan con la tabla publicada. Cada calculadora se ejecuta en los cuatro idiomas, y antes de publicar se revisa que ninguna página tenga enlaces sin fuente, cifras vacías o fórmulas prohibidas.</p>
+<h2>Lo que el verificador no hace</h2>
+<p>No estima el riesgo cardiovascular, que depende también del colesterol, la diabetes, el tabaco, el riñón y los antecedentes familiares. No fija un objetivo de tratamiento, que depende de su salud y se acuerda con su médico. No lee un registro ambulatorio de 24 horas (MAPA) y no diagnostica la hipertensión, que exige mediciones repetidas. Nunca sugiere empezar, dejar o cambiar un medicamento. Ante una cifra que le preocupe, la persona a la que acudir es su médico, su enfermera, su farmacéutico o su matrona.</p>
+<p>Los errores se corrigen en cuanto se detectan; la <a href="${route('editorial', lang)}">política editorial</a> explica cómo, y la página <a href="${route('about', lang)}">quiénes somos</a> dice quién publica el sitio.</p>
+`;
+---
+<PageLayout title={title} description={description} lang={lang} sources={sources} jsonLd={[webPageSchema({ name: 'Método', description, path, lang }), breadcrumbSchema([{ name: 'Inicio', path: route('home', lang) }, { name: 'Método', path }])]} breadcrumbs={[{ label: 'Método' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Cómo clasifica el verificador una medición</h1>
+    <Fragment set:html={html} />
+  </article>
+</PageLayout>

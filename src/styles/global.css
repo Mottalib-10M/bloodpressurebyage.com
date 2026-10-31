@@ -25,6 +25,8 @@ html { font-size: 17px; } body { line-height: 1.65; } .tabular-nums { font-varia
 h1, h2, h3, h4 { overflow-wrap: break-word; }
 /* Césure seulement là où les mots composés débordent (« Versicherungspflichtverhältnis ») ; en anglais elle coupait « bid-ding » (sg-car-cost, 2026-10-24). */
 :is(:lang(de), :lang(nl), :lang(fi), :lang(sv), :lang(da), :lang(nb), :lang(no), :lang(is), :lang(hu), :lang(et)) :is(h1, h2, h3, h4) { hyphens: auto; }
+/* long German compounds (Schwangerschaftsbluthochdruck) in tables, results and lists */
+:is(:lang(de), :lang(nl), :lang(fi), :lang(sv), :lang(da), :lang(nb), :lang(no), :lang(is), :lang(hu), :lang(et)) :is(p, li, td, th, dt, dd, summary, label, caption) { hyphens: auto; overflow-wrap: break-word; }
 
 /* Rythme vertical (RECETTE §10.3) : le contenu ne touche jamais le calculateur. */
 .rechner { margin-bottom: 3rem; }

@@ -1,0 +1,56 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { helpers, sourceOf } from '../../lib/helpers';
+import { webPageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'de';
+const h = helpers(lang);
+const path = route('method', lang);
+const title = 'Blutdruck einordnen 2026: Methode, Quellen und Prüfungen';
+const description = 'Blutdruck einordnen 2026: woher die Grenzwerte der sieben Leitlinien stammen, warum der höhere Wert zählt, Heimgrenzen, Kinder, Schwangerschaft und Grenzen.';
+const lo = (g: string, k: string, home = false) => h.lo(g, k, home);
+const mm = (p: { s: number | null; d: number | null }) => h.mmHg(p.s!, p.d!);
+const n = (x: number) => h.num(x);
+const C = h.CHILD.P;
+const AM = h.P.adultMeans;
+const HP = h.P.homeProtocol;
+const PG = h.P.pregnancy;
+const last = h.MEANS[h.MEANS.length - 1];
+const keys = ['esc2024', 'esh2023', 'accaha2017', 'aha2025', 'nice', 'china2024', 'jsh2019', 'who2021', 'aap2017', 'acog', 'nice-ng133', 'nichd-pe', 'nhs-low', 'ortho-consensus', 'survey', 'prevalence', 'cdc-measure'];
+const sources = keys.map((k) => sourceOf(k, lang));
+const html = `
+<p>Der Rechner auf jeder Seite dieser Website tut im Kern eines: Er nimmt die beiden Zahlen einer Blutdruckmessung und ordnet sie in die Kategorien von ${n(h.GUIDELINE_IDS.length)} veröffentlichten Leitlinien ein. Diese Seite erklärt, woher jeder Grenzwert stammt, nach welchen Regeln der Rechner vorgeht, wie er geprüft wird und was er bewusst Ihrer Ärztin überlässt. Die Grenzwerte wurden in den Leitlinientexten gelesen und zuletzt am ${h.day(h.P.retrieved_at)} überprüft. Sie liegen in einer einzigen Datendatei, und jede Zahl auf der Website wird aus ihr gezogen, statt von Hand in einen Text geschrieben zu werden.</p>
+<h2>Die sieben Leitlinien für Erwachsene</h2>
+<p>Jede Leitlinie wird so angewandt, wie ihre Autoren sie veröffentlicht haben: für Praxismessungen bei Erwachsenen und mit ihren eigenen Bezeichnungen, ins Deutsche übertragen.</p>
+<ul>
+<li><strong>${h.gl('esc2024')}</strong>: nicht erhöht unter ${mm(lo('esc2024', 'elevated'))}, erhöht bis zur Hypertonie, Hypertonie ab ${mm(lo('esc2024', 'hypertension'))}. Bemerkenswert ist die niedrige diastolische Grenze von ${n(lo('esc2024', 'elevated').d!)} für die Stufe erhöht. ${h.src('esc2024')}.</li>
+<li><strong>${h.gl('esh2023')}</strong>: optimal, normal, hochnormal, danach die Grade 1 bis 3, von ${mm(lo('esh2023', 'grade1'))} bis ${mm(lo('esh2023', 'grade3'))}. ${h.src('esh2023')}.</li>
+<li><strong>${h.gl('accaha')}</strong>: normal, erhöht ab einem oberen Wert von ${n(lo('accaha', 'elevated').s!)}, Stadium 1 ab ${mm(lo('accaha', 'stage1'))}, Stadium 2 ab ${mm(lo('accaha', 'stage2'))}. Die Fassung 2025 der AHA/ACC hat diese Kategorien übernommen und nennt Werte über ${mm(lo('accaha', 'severe'))} schwere Hypertonie. ${h.src('accaha2017')}; ${h.src('aha2025')}.</li>
+<li><strong>${h.gl('nice')}</strong>: Stadium 1 ab ${mm(lo('nice', 'stage1'))}, Stadium 2 ab ${mm(lo('nice', 'stage2'))}, schwer ab einem oberen Wert von ${n(lo('nice', 'severe').s!)} oder einem unteren von ${n(lo('nice', 'severe').d!)}. ${h.src('nice')}.</li>
+<li><strong>${h.gl('china2024')}</strong>: normal, hochnormal ab ${n(lo('china2024', 'highnormal').s!)} oben oder ${n(lo('china2024', 'highnormal').d!)} unten, Grade 1 bis 3 ab ${mm(lo('china2024', 'grade1'))}; die Diagnose verlangt Messungen an drei verschiedenen Tagen. ${h.src('china2024')}.</li>
+<li><strong>${h.gl('jsh2019')}</strong>: normal, hochnormal, erhöht, danach Grade I bis III ab ${mm(lo('jsh2019', 'grade1'))}. Eine JSH 2025 ist inzwischen erschienen; die Website behält die geprüfte Einteilung von 2019, bis die neue Tabelle gelesen ist. ${h.src('jsh2019')}.</li>
+<li><strong>${h.gl('who2021')}</strong>: Hypertonie ab ${mm(lo('who2021', 'hypertension'))}, bestätigt an zwei verschiedenen Tagen, ohne weitere Abstufung. ${h.src('who2021')}.</li>
+</ul>
+<h2>Die Regeln des Rechners</h2>
+<p><strong>Der höhere der beiden Werte entscheidet.</strong> Oberer und unterer Wert werden auf jeder Skala getrennt eingeordnet, und die Messung erhält die höhere der beiden Kategorien. Alle sieben Leitlinien schreiben diese Regel vor. Erreicht nur der obere Wert eine Hypertonie-Stufe, vermerkt das Ergebnis bei den Leitlinien, die diese Form benennen, eine isolierte systolische Hypertonie.</p>
+<p><strong>Eine Grenze gehört zur oberen Kategorie.</strong> Ein Wert genau auf einer unteren Grenze, etwa ${mm(lo('esh2023', 'grade1'))} nach ESH, fällt in die höhere Stufe, weil die Leitlinien ihre Grenzen als „ab“ oder „gleich oder größer“ formulieren. Die einzige Ausnahme ist die schwere Hypertonie der AHA/ACC, die als „über ${mm(lo('accaha', 'severe'))}“ definiert ist; der Rechner bildet das genau so ab.</p>
+<p><strong>Praxis und Selbstmessung bleiben getrennt.</strong> Mittelwerte der Selbstmessung werden mit den Heimgrenzen der Leitlinien verglichen, die solche veröffentlichen: ${mm(lo('esc2024', 'hypertension', true))} für Hypertonie bei ESC, ESH, NICE und China sowie eine vollständige Heimskala bei JSH 2019. Eine amerikanische Heimtabelle wird nicht angewandt, weil keine in der benötigten Form geprüft wurde. Das Messschema der Website folgt der ESC 2024 und der CDC: ${n(HP.restMinutes)} Minuten Ruhe, ${n(HP.perSession)} Messungen im Abstand von ${n(HP.gapMinutes[0])} bis ${n(HP.gapMinutes[1])} Minuten, morgens und abends, an ${n(HP.days.min)} bis ${n(HP.days.max)} Tagen. ${h.src('cdc-measure')}.</p>
+<p><strong>Sehr hohe und niedrige Werte werden markiert.</strong> Ab ${h.mmHg(h.P.urgent.s, h.P.urgent.d)} rät das Ergebnis, nachzumessen und bei anhaltend hohem Wert oder Warnzeichen den Notruf 112 zu wählen. Unter ${h.mmHg(h.LOW.s, h.LOW.d)}, der Grenze des britischen NHS, wird der Wert als niedrig beschrieben. ${h.src('nhs-low')}. Ein Abfall beim Aufstehen wird an der Konsensdefinition der orthostatischen Hypotonie gemessen: ${n(h.ORTHO.s)} mmHg oben oder ${n(h.ORTHO.d)} mmHg unten innerhalb von ${n(h.ORTHO.minutes)} Minuten. ${h.src('ortho-consensus')}.</p>
+<h2>Kinder und Schwangerschaft</h2>
+<p>Unter ${n(h.AAP_ADULT_AGE)} Jahren wechselt der Rechner zur Leitlinie 2017 der amerikanischen Kinderärztevereinigung AAP. Die AAP ordnet Kinder nach Perzentilen ein, die von Alter, Geschlecht und Körpergröße abhängen; diese Größentabellen gibt die Website nicht wieder, weil sie nicht geprüft sind. Verwendet werden die Screening-Werte der AAP-Tabelle 6, die der 90. Perzentile bei der kleinsten Körpergröße entsprechen, sodass ein Wert darunter bei jeder Größe normal ist, und die festen Grenzen der Definitionen: mindestens Stadium 1 ab ${h.mmHg(C.ceilings.stage1[0], C.ceilings.stage1[1])}, Stadium 2 ab ${h.mmHg(C.ceilings.stage2[0], C.ceilings.stage2[1])} bei jeder Größe. Dazwischen sagt das Ergebnis, dass die Kategorie von der Größe abhängt. Ab ${n(h.AAP_ADULT_AGE)} Jahren gelten die festen Grenzen der AAP für Jugendliche. ${h.src('aap2017')}.</p>
+<p>In der Schwangerschaft wird ein Wert mit den Grenzen verglichen, die ACOG und NICE NG133 gemeinsam haben: Hypertonie ab ${h.mmHg(PG.htn.s, PG.htn.d)}, schwerer Bereich ab ${h.mmHg(PG.severe.s, PG.severe.d)}, jeweils für einen der beiden Werte, bestätigt bei zwei Messungen im Abstand von ${n(PG.repeatHours)} Stunden. Die ${n(PG.weeks)}. Woche trennt chronische Hypertonie und Schwangerschaftshypertonie. Da der Rechner weder Urin noch Blut untersuchen kann, nennt er nie eine Präeklampsie; er sagt, wann ein Wert noch am selben Tag ärztliche Hilfe braucht. ${h.src('acog')}; ${h.src('nice-ng133')}; ${h.src('nichd-pe')}.</p>
+<h2>Die Durchschnittswerte nach Alter und ihre Grenzen</h2>
+<p>Die Mittelwerte nach Alter und Geschlecht stammen aus einer einzigen Quelle: dem Bericht der CDC zu ${AM.survey}, in dem ein Arzt Erwachsene in den USA bis zu dreimal gemessen hat. Es gibt sie nur in drei Gruppen, die letzte offen ab ${n(last.from)} Jahren, und sie sind nicht mehr neu. Eine jüngere öffentliche Aufschlüsselung nach Alter und Geschlecht mit veröffentlichter Methode haben wir nicht gefunden. Wir haben uns entschieden, keine feineren Altersstufen zu erfinden und keine Zahlen aus Tabellen zu übernehmen, die keine Quelle nennen. Der Anteil der Erwachsenen mit Bluthochdruck nach Alter stammt aus einem gesonderten CDC-Bericht zu den Jahren 2021 bis 2023 und folgt der amerikanischen Definition. ${h.src('survey')}; ${h.src('prevalence')}.</p>
+<h2>Wie der Rechner geprüft wird</h2>
+<p>Automatische Tests laufen gegen dieselbe Datendatei wie die Seiten. Für jede der sieben Leitlinien, auf der Praxis- wie auf der Heimskala, wird jede untere Grenze genau auf dem Wert und einen mmHg darunter geprüft, für den oberen und den unteren Wert getrennt. Außerdem wird geprüft, dass die Kategorien in der richtigen Reihenfolge ansteigen und in allen vier Sprachen der Website einen Namen haben. Veröffentlichte Tabellen werden als solche getestet, zum Beispiel, dass ${h.mmHg(135, 85)} nach ACC/AHA ${h.classify('accaha', 135, 85).name} ist und nach allen anderen unterhalb der Hypertonie liegt, und dass die Screening-Werte der AAP mit der veröffentlichten Tabelle übereinstimmen. Jeder Rechner läuft in allen vier Sprachen, und jede Seite wird vor der Veröffentlichung auf fehlende Zahlen, Links ohne Quelle und Formulierungsregeln geprüft.</p>
+<h2>Was der Rechner nicht tut</h2>
+<p>Er schätzt kein Herz-Kreislauf-Risiko, das auch von Cholesterin, Diabetes, Rauchen, Nierenfunktion und Familiengeschichte abhängt. Er legt keinen Zielwert für eine Behandlung fest, denn Zielwerte hängen von Ihrer Gesundheit ab und werden mit Ihrer Ärztin vereinbart. Er wertet keine Langzeitblutdruckmessung über 24 Stunden aus und stellt keine Diagnose, die wiederholte Messungen braucht. Er rät nie dazu, ein Medikament zu beginnen, abzusetzen oder anders einzunehmen. Bei jedem Wert, der Sie beunruhigt, sind Hausärztin, Pflegefachkraft, Apotheke oder Hebamme die richtigen Ansprechpartner.</p>
+<p>Fehler werden korrigiert, sobald sie bekannt sind; wie, erklären die <a href="${route('editorial', lang)}">redaktionellen Grundsätze</a>, und wer die Website herausgibt, steht auf der Seite <a href="${route('about', lang)}">Über uns</a>.</p>
+`;
+---
+<PageLayout title={title} description={description} lang={lang} sources={sources} jsonLd={[webPageSchema({ name: 'Methode', description, path, lang }), breadcrumbSchema([{ name: 'Startseite', path: route('home', lang) }, { name: 'Methode', path }])]} breadcrumbs={[{ label: 'Methode' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>So ordnet der Rechner einen Messwert ein</h1>
+    <Fragment set:html={html} />
+  </article>
+</PageLayout>

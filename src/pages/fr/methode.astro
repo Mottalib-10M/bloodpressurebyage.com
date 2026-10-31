@@ -1,0 +1,55 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { helpers, sourceOf } from '../../lib/helpers';
+import { webPageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'fr';
+const h = helpers(lang);
+const path = route('method', lang);
+const title = 'Classement de la tension 2026 : méthode, sources et tests';
+const description = 'Classement de la tension en 2026 : d’où vient chaque seuil des 7 recommandations, la règle du plus haut chiffre, domicile, enfants, grossesse, tests et limites.';
+const lo = (g: string, k: string, home = false) => h.lo(g, k, home);
+const mm = (p: { s: number | null; d: number | null }) => h.mmHg(p.s!, p.d!);
+const cm = (p: { s: number | null; d: number | null }) => `${h.dec(p.s! / 10)}/${h.dec(p.d! / 10)}`;
+const C = h.CHILD.P;
+const AM = h.P.adultMeans;
+const HP = h.P.homeProtocol;
+const PG = h.P.pregnancy;
+const keys = ['esc2024', 'esh2023', 'accaha2017', 'aha2025', 'nice', 'china2024', 'jsh2019', 'who2021', 'aap2017', 'acog', 'nice-ng133', 'nhs-low', 'ortho-consensus', 'survey', 'prevalence', 'cdc-measure'];
+const sources = keys.map((k) => sourceOf(k, lang));
+const html = `
+<p>Le vérificateur présent sur chaque page fait une seule chose : il prend les deux chiffres d’une mesure de tension et les place dans les catégories de sept recommandations publiées. Cette page dit d’où vient chaque seuil, quelles règles l’outil applique, comment il a été testé et ce qu’il laisse au médecin. Les seuils ont été lus dans les textes des recommandations et vérifiés pour la dernière fois le ${h.day(h.P.retrieved_at)}. Ils sont rangés dans un seul fichier de données, d’où provient chaque chiffre du site : aucun n’est tapé à la main dans une page.</p>
+<h2>Les sept recommandations pour l’adulte</h2>
+<p>Chaque recommandation est appliquée telle que ses auteurs l’ont publiée, pour une mesure au cabinet chez l’adulte, avec ses propres noms de catégories. Entre parenthèses, l’équivalent en centimètres de mercure que l’on entend souvent en consultation.</p>
+<ul>
+<li><strong>${h.gl('esc2024')}</strong> : pression non élevée sous ${mm(lo('esc2024', 'elevated'))}, élevée jusqu’à l’hypertension, hypertension dès ${mm(lo('esc2024', 'hypertension'))} (${cm(lo('esc2024', 'hypertension'))}). ${h.src('esc2024')}.</li>
+<li><strong>${h.gl('esh2023')}</strong> : optimale, normale, normale haute, puis grades 1 à 3, de ${mm(lo('esh2023', 'grade1'))} à ${mm(lo('esh2023', 'grade3'))}. ${h.src('esh2023')}.</li>
+<li><strong>${h.gl('accaha')}</strong> : normale, élevée dès une systolique de ${h.num(lo('accaha', 'elevated').s!)}, stade 1 dès ${mm(lo('accaha', 'stage1'))} (${cm(lo('accaha', 'stage1'))}), stade 2 dès ${mm(lo('accaha', 'stage2'))}. La mise à jour AHA/ACC 2025 a conservé ces catégories et qualifie de sévère une tension au-delà de ${mm(lo('accaha', 'severe'))}. ${h.src('accaha2017')} ; ${h.src('aha2025')}.</li>
+<li><strong>${h.gl('nice')}</strong> : stade 1 dès ${mm(lo('nice', 'stage1'))}, stade 2 dès ${mm(lo('nice', 'stage2'))}, sévère dès une systolique de ${h.num(lo('nice', 'severe').s!)} ou une diastolique de ${h.num(lo('nice', 'severe').d!)}. ${h.src('nice')}.</li>
+<li><strong>${h.gl('china2024')}</strong> : normale, normale haute dès ${h.num(lo('china2024', 'highnormal').s!)} de systolique ou ${h.num(lo('china2024', 'highnormal').d!)} de diastolique, grades 1 à 3 dès ${mm(lo('china2024', 'grade1'))}, diagnostic sur trois jours différents. ${h.src('china2024')}.</li>
+<li><strong>${h.gl('jsh2019')}</strong> : normale, normale haute, élevée, puis grades I à III dès ${mm(lo('jsh2019', 'grade1'))}. Une recommandation JSH 2025 a été publiée depuis ; le site garde la classification de 2019, la seule qu’il a vérifiée, jusqu’à ce que la nouvelle soit contrôlée. ${h.src('jsh2019')}.</li>
+<li><strong>${h.gl('who2021')}</strong> : hypertension dès ${mm(lo('who2021', 'hypertension'))}, confirmée deux jours différents, sans échelle graduée. ${h.src('who2021')}.</li>
+</ul>
+<h2>Les règles appliquées par l’outil</h2>
+<p><strong>Le plus haut des deux chiffres décide.</strong> La systolique et la diastolique sont placées chacune sur l’échelle, et la mesure prend la catégorie la plus haute. Les sept recommandations énoncent cette règle. Quand seule la systolique atteint une catégorie d’hypertension, le résultat signale une hypertension systolique isolée pour les recommandations qui la nomment.</p>
+<p><strong>Une borne appartient à la catégorie du dessus.</strong> Une mesure tombant pile sur une borne basse, comme ${mm(lo('esh2023', 'grade1'))} pour l’ESH, est placée dans la catégorie supérieure, car les recommandations écrivent leurs bornes basses « supérieur ou égal ». Seule exception, le niveau sévère américain, défini comme strictement supérieur à ${mm(lo('accaha', 'severe'))}, que l’outil reproduit.</p>
+<p><strong>Cabinet et domicile restent séparés.</strong> Les moyennes d’automesure sont comparées aux seuils à domicile des recommandations qui en publient : ${mm(lo('esc2024', 'hypertension', true))} (${cm(lo('esc2024', 'hypertension', true))}) pour l’hypertension selon l’ESC, l’ESH, NICE et la Chine, et une échelle complète pour la JSH 2019. Aucun tableau américain à domicile n’est appliqué, faute d’en avoir vérifié un sous la forme utilisée ici. Le protocole d’automesure du site suit l’ESC 2024 et le CDC : ${h.num(HP.restMinutes)} minutes de repos, ${h.num(HP.perSession)} mesures à ${h.num(HP.gapMinutes[0])} ou ${h.num(HP.gapMinutes[1])} minutes d’écart, matin et soir, pendant ${h.num(HP.days.min)} à ${h.num(HP.days.max)} jours. ${h.src('cdc-measure')}.</p>
+<p><strong>Les mesures très hautes ou basses sont signalées.</strong> À partir de ${h.mmHg(h.P.urgent.s, h.P.urgent.d)}, le résultat conseille de refaire la mesure et d’appeler les urgences, le 15 ou le 112, si elle reste à ce niveau ou s’accompagne de signes d’alerte. Sous ${h.mmHg(h.LOW.s, h.LOW.d)}, repère du NHS, la tension est décrite comme basse. ${h.src('nhs-low')}. Une baisse au lever est jugée selon la définition de consensus de l’hypotension orthostatique : ${h.num(h.ORTHO.s)} mmHg de systolique ou ${h.num(h.ORTHO.d)} mmHg de diastolique dans les ${h.num(h.ORTHO.minutes)} minutes. ${h.src('ortho-consensus')}.</p>
+<h2>Enfants et grossesse</h2>
+<p>Avant ${h.num(h.AAP_ADULT_AGE)} ans, l’outil bascule sur la recommandation 2017 de l’Académie américaine de pédiatrie. L’AAP classe les enfants par percentiles qui dépendent de l’âge, du sexe et de la taille ; le site ne reprend pas ces tables par taille, qu’il n’a pas vérifiées. Il utilise le tableau de dépistage de l’AAP (tableau 6), dont les valeurs correspondent à l’enfant le plus petit, si bien qu’une mesure en dessous est normale à toute taille, et les plafonds fixes des définitions : au moins stade 1 dès ${h.mmHg(C.ceilings.stage1[0], C.ceilings.stage1[1])}, stade 2 dès ${h.mmHg(C.ceilings.stage2[0], C.ceilings.stage2[1])} à toute taille. Entre les deux, le résultat indique que la catégorie dépend de la taille. À partir de ${h.num(h.AAP_ADULT_AGE)} ans, ce sont les seuils fixes de l’adolescent de l’AAP qui s’appliquent. ${h.src('aap2017')}.</p>
+<p>Pendant la grossesse, la mesure est comparée aux seuils communs à l’ACOG et à NICE NG133 : hypertension dès ${h.mmHg(PG.htn.s, PG.htn.d)}, zone sévère dès ${h.mmHg(PG.severe.s, PG.severe.d)}, par l’un ou l’autre chiffre, la ${h.num(PG.weeks)}e semaine séparant l’hypertension chronique de l’hypertension gestationnelle. L’outil ne peut analyser ni les urines ni le sang : il ne nomme donc jamais une prééclampsie, il dit quand une mesure appelle un avis le jour même. ${h.src('acog')} ; ${h.src('nice-ng133')}.</p>
+<h2>Les moyennes par âge et leurs limites</h2>
+<p>Les moyennes par âge et par sexe viennent d’une seule source : le rapport du CDC sur l’enquête ${AM.survey}, dans laquelle un médecin a mesuré jusqu’à trois fois la tension d’adultes représentatifs des États-Unis. Elles ne sont publiées qu’en trois tranches, la dernière ouverte à partir de ${h.num(h.MEANS[h.MEANS.length - 1].from)} ans, et elles sont désormais anciennes. Nous n’avons pas trouvé de répartition publique plus récente par âge et par sexe, avec une méthode publiée, pour la France ou un autre pays francophone, et nous avons choisi de ne pas inventer de tranches plus fines ni d’emprunter des chiffres à des tableaux qui ne citent rien. La part des adultes hypertendus par âge vient d’un autre rapport du CDC, sur les années 2021 à 2023, et utilise la définition américaine. ${h.src('survey')} ; ${h.src('prevalence')}.</p>
+<h2>Comment l’outil est testé</h2>
+<p>Des tests automatiques tournent sur le même fichier de données que les pages. Pour chacune des sept recommandations, au cabinet comme à domicile, chaque borne basse est testée pile sur la borne et un mmHg en dessous, pour la systolique et pour la diastolique séparément ; les catégories doivent monter dans l’ordre et porter un nom dans les quatre langues du site. Les tableaux publiés sont vérifiés en tant que tels : par exemple, ${h.mmHg(135, 85)} doit être une ${h.classify('accaha', 135, 85).name.toLowerCase()} pour l’ACC/AHA et rester sous l’hypertension partout ailleurs, et les valeurs de dépistage de l’AAP doivent correspondre au tableau publié. Chaque calculateur est exécuté dans les quatre langues, et le texte de chaque page est contrôlé avant publication : liens sans source, chiffres manquants, règles de rédaction.</p>
+<h2>Ce que l’outil ne fait pas</h2>
+<p>Il n’estime pas le risque cardiovasculaire, qui dépend aussi du cholestérol, du diabète, du tabac, de la fonction rénale et des antécédents familiaux. Il ne fixe pas de cible de traitement : elle dépend de votre santé et se décide avec votre médecin. Il ne lit pas un enregistrement de MAPA sur 24 heures et ne pose pas de diagnostic d’hypertension, qui demande des mesures répétées. Il ne suggère jamais de commencer, d’arrêter ou de modifier un médicament. Pour toute mesure qui vous inquiète, adressez-vous à un médecin, un infirmier, un pharmacien ou une sage-femme.</p>
+<p>Les erreurs sont corrigées dès qu’elles sont trouvées ; la <a href="${route('editorial', lang)}">charte éditoriale</a> explique comment, et la page <a href="${route('about', lang)}">à propos</a> dit qui publie le site.</p>
+`;
+---
+<PageLayout title={title} description={description} lang={lang} sources={sources} jsonLd={[webPageSchema({ name: 'Méthode', description, path, lang }), breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'Méthode', path }])]} breadcrumbs={[{ label: 'Méthode' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Comment le vérificateur classe une mesure</h1>
+    <Fragment set:html={html} />
+  </article>
+</PageLayout>

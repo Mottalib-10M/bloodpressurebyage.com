@@ -1,0 +1,36 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, AUTHOR_DESC, CONTACT_EMAIL } from '../../data/site-config';
+import { helpers } from '../../lib/helpers';
+import { profilePageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'es';
+const h = helpers(lang);
+const path = route('about', lang);
+const n = h.GUIDELINE_IDS.length;
+const htn = h.lo('esh2023', 'grade1');
+const us = h.lo('accaha', 'stage1');
+const title = 'Presión arterial por edad 2026: quién publica este sitio';
+const description = 'Presión arterial por edad, sitio publicado en 2026 por Radif Partners, empresa independiente con sede en Francia: umbrales con fuente, sin registro ni ventas.';
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Inicio', path: route('home', lang) }, { name: 'Quiénes somos', path }])]} breadcrumbs={[{ label: 'Quiénes somos' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Quiénes somos</h1>
+    <p>{AUTHOR_DESC.es}</p>
+    <h2>Por qué existe este sitio</h2>
+    <p>Basta con buscar «tabla de presión arterial por edad» para encontrar respuestas que se contradicen. Una página dice que {h.mmHg(htn.s!, htn.d!)} es normal a los 60 años, otra que es hipertensión, y casi ninguna dice de dónde saca sus cifras. Hay quien sigue repitiendo que la máxima normal es «100 más la edad». La confusión tiene una causa sencilla: no existe una sola regla. Europa, Estados Unidos, el Reino Unido, China, Japón y la Organización Mundial de la Salud publican guías distintas, y la misma medición cae en una categoría diferente según cuál se lea. La guía estadounidense habla de hipertensión desde {h.mmHg(us.s!, us.d!)}; la mayoría de las demás, desde {h.mmHg(htn.s!, htn.d!)}.</p>
+    <p>Este sitio pone las {n} guías una junto a otra y clasifica su propia cifra con todas a la vez. Separa además dos cosas que las tablas de internet suelen mezclar: los límites de las guías, que no cambian con la edad en los adultos, y las medias de una encuesta de población, que sí cambian. Las medias vienen de una encuesta nombrada, con sus años y su método, y cada umbral enlaza con el texto que lo publica.</p>
+    <h2>Para quién escribimos</h2>
+    <p>Las páginas en español se escriben para lectores de España y de América Latina a la vez. Usamos «presión arterial» y «tensión arterial» indistintamente, porque las dos expresiones conviven en el idioma, y «máxima» y «mínima» porque así se habla en la consulta y en casa. Los ejemplos procuran no dar por hecho un país concreto: la guía que siga su médico puede ser europea, estadounidense o nacional, y el sitio le muestra todas.</p>
+    <h2>Quién lo publica</h2>
+    <p>El sitio lo publica {AUTHOR_NAME}, una empresa con sede en Francia que desarrolla herramientas de referencia a partir de normas publicadas. No es una consulta médica, ni un laboratorio, ni un fabricante de tensiómetros, y ningún médico firma las páginas, porque el sitio no diagnostica ni aconseja tratamientos: aplica los umbrales que han publicado las sociedades científicas y dice cuáles son. Aquí no se vende nada y no se recomienda ninguna marca de aparato.</p>
+    <LegalIdentity lang={lang} />
+    <h2>En qué se basa</h2>
+    <p>En los textos completos de las guías ESC 2024 y ESH 2023, la guía ACC/AHA de 2017 y su actualización de 2025, la guía NICE NG136 del Reino Unido, la revisión china de 2024, la guía de la Sociedad Japonesa de Hipertensión de 2019, la directriz de la OMS de 2021, la guía de la Academia Americana de Pediatría de 2017 y, para el embarazo, el boletín del ACOG y la guía NICE NG133. Las medias por edad y sexo proceden de una encuesta nacional descrita, con sus años y sus límites, en la <a href={route('method', lang)}>página de método</a>.</p>
+    <h2>Lo que deja fuera</h2>
+    <p>No calcula el riesgo cardiovascular, que depende también del colesterol, el tabaco, la diabetes y otros factores, ni fija un objetivo de tratamiento: ese objetivo depende de su salud y se acuerda con su médico. Tampoco interpreta un registro de 24 horas. La <a href={route('editorial', lang)}>política editorial</a> explica cómo se corrigen los errores.</p>
+    <h2>Contacto</h2>
+    <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, para correcciones y fuentes. Respondemos preguntas sobre un umbral o una guía, no sobre sus propias cifras: para eso, su médico, su enfermera o su farmacéutico pueden revisarlas con usted.</p>
+  </article>
+</PageLayout>

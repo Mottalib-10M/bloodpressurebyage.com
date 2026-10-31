@@ -1,0 +1,49 @@
+import { definePage } from '../../lib/page-types';
+import { makeKit } from '../../lib/kit';
+import { table } from '../../lib/table';
+
+const K = makeKit('es', (a, b, c, d) => table(a, b, c, d, 'es'));
+const acc = (k: string) => K.lo('accaha', k);
+const g1 = K.lo('esh2023', 'grade1');
+const cm = (x: number) => K.dec(x / 10);
+
+export default definePage({
+  slug: 'valores-presion-arterial',
+  nav: 'Valores: máxima y mínima',
+  card: 'Qué mide la máxima, qué mide la mínima, y cómo leer las tres cifras del tensiómetro.',
+  title: 'Valores de presión arterial 2026: máxima, mínima y pulso',
+  description: 'Valores de presión arterial 2026: qué indican la máxima (sistólica) y la mínima (diastólica), el 13/8 en centímetros y la presión de pulso, con calculadora.',
+  h1: 'Valores de presión arterial: la máxima, la mínima y lo que hay entre ellas',
+  intro: 'Escriba la máxima y la mínima que marca su tensiómetro: verá la presión de pulso y la presión arterial media de esa medición.',
+  resume: `Una medición de presión arterial da dos valores. La máxima, o sistólica, es la presión dentro de las arterias en el instante en que el corazón se contrae; la mínima, o diastólica, es la que queda mientras el corazón se relaja entre dos latidos. Se escriben juntas, la máxima primero, y se expresan en milímetros de mercurio: ${K.mmHg(118, 76)}. Para la guía estadounidense ACC/AHA, la máxima debe quedar por debajo de ${K.num(acc('elevated').s!)} y la mínima por debajo de ${K.num(acc('stage1').d!)} para hablar de valores normales; casi todas las demás guías sitúan la hipertensión desde ${K.mmHg(g1.s!, g1.d!)}. En España y en varios países de América Latina mucha gente dice «${cm(g1.s! - 10)} de máxima y ${cm(g1.d! - 10)} de mínima»: son centímetros, es decir, ${K.mmHg(g1.s! - 10, g1.d! - 10)}. La diferencia entre los dos valores se llama presión de pulso y tiende a ensancharse con la edad, porque la máxima sube y la mínima, pasados los 60, baja. Basta que uno de los dos valores supere su límite para cambiar de categoría.`,
+  faqs: [
+    { q: '¿Qué es más importante, la máxima o la mínima?', a: `Las dos cuentan, y la clasificación la decide la que esté más alta respecto a su límite. A partir de la mediana edad la máxima pesa más, porque sigue subiendo mientras la mínima se estabiliza y después baja. En personas jóvenes no es raro que solo la mínima esté alta, por ejemplo ${K.mmHg(122, 88)}, que la ESH clasifica como ${K.classify('esh2023', 122, 88).name.toLowerCase()}.` },
+    { q: '¿Qué significa tener 13/8 de tensión?', a: `Es la forma abreviada, en centímetros de mercurio, de decir ${K.mmHg(130, 80)}. Con esa cifra la guía estadounidense habla de ${K.classify('accaha', 130, 80).name.toLowerCase()} y la ESH de ${K.classify('esh2023', 130, 80).name.toLowerCase()}; para el NICE y la OMS queda ${K.classify('nice', 130, 80).name.toLowerCase()}. El «${cm(g1.s!)}/${cm(g1.d!)}» equivale a ${K.mmHg(g1.s!, g1.d!)}, donde la mayoría de las guías sitúa el grado 1.` },
+    { q: '¿Qué es el PUL que aparece en el tensiómetro?', a: `PUL, o el símbolo de un corazón, es la frecuencia cardiaca: los latidos por minuto contados durante la medición. No es un valor de presión ni la presión de pulso, que es la resta entre máxima y mínima. Un pulso acelerado suele indicar que no se ha descansado lo suficiente antes de medir; conviene esperar y repetir la toma.` },
+    { q: '¿Cuánta diferencia debe haber entre la máxima y la mínima?', a: `Ninguna de las siete guías del sitio fija un valor normal para esa diferencia. Con ${K.mmHg(120, 80)} es de ${K.num(K.pulse(120, 80))} mmHg; con ${K.mmHg(150, 70)}, frecuente en mayores, sube a ${K.num(K.pulse(150, 70))}. Una diferencia amplia refleja sobre todo arterias más rígidas, y su médico la interpreta junto con el resto de la historia, no como diagnóstico aislado.` },
+  ],
+  body: (h) => `
+<h2>Dos números, dos momentos del latido</h2>
+<p>Cada vez que el ventrículo izquierdo se contrae lanza sangre a la aorta y la presión dentro de las arterias alcanza su pico: ese pico es la máxima. Durante la fracción de segundo siguiente el corazón se relaja y se llena, y la presión desciende hasta un suelo que nunca llega a cero, porque las paredes elásticas de las arterias siguen empujando la sangre: ese suelo es la mínima. El tensiómetro detecta ambos puntos al desinflar el manguito y los muestra como sistólica y diastólica.</p>
+${h.mini('bp', { t: 'Clasifique su máxima y su mínima', p: ['s', 'd'], d: { s: 124, d: 86, age: 35 } })}
+<p>Los dos valores se leen juntos pero se juzgan por separado. Cada guía tiene un límite para la máxima y otro para la mínima, y la categoría final es la más alta que alcance cualquiera de los dos. Por eso el ejemplo del simulador, con una máxima normal y una mínima de ${h.num(86)}, ya no queda en la categoría más baja de ninguna guía que distinga escalones por debajo de la hipertensión.</p>
+<h2>Milímetros y centímetros: el 13/8 de siempre</h2>
+<p>La unidad oficial es el milímetro de mercurio (mmHg), herencia de los antiguos aparatos de columna de mercurio. En España y en buena parte de América Latina, sin embargo, se oye a menudo una versión abreviada en centímetros: «tengo ${cm(130)}/${cm(80)}», «me dio ${cm(g1.s!)} de máxima». Basta multiplicar por diez para pasar al lenguaje de las guías.</p>
+${h.table(['Se dice', 'En mmHg', 'ESH 2023', 'ACC/AHA'], [[`${cm(110)}/${cm(70)}`, h.mmHg(110, 70), h.classify('esh2023', 110, 70).name, h.classify('accaha', 110, 70).name], [`${cm(120)}/${cm(80)}`, h.mmHg(120, 80), h.classify('esh2023', 120, 80).name, h.classify('accaha', 120, 80).name], [`${cm(130)}/${cm(80)}`, h.mmHg(130, 80), h.classify('esh2023', 130, 80).name, h.classify('accaha', 130, 80).name], [`${cm(g1.s!)}/${cm(g1.d!)}`, h.mmHg(g1.s!, g1.d!), h.classify('esh2023', g1.s!, g1.d!).name, h.classify('accaha', g1.s!, g1.d!).name], [`${cm(160)}/${cm(100)}`, h.mmHg(160, 100), h.classify('esh2023', 160, 100).name, h.classify('accaha', 160, 100).name]], 'La forma abreviada en centímetros y su categoría en dos guías', ['l', 'r', 'l', 'l'])}
+<p>El atajo tiene un inconveniente: redondea. Quien dice «${cm(130)}/${cm(80)}» puede tener ${h.mmHg(126, 78)} o ${h.mmHg(134, 84)}, y esas dos cifras caen en categorías distintas en casi todas las guías. Para comparar con una tabla, o para llevar un registro al médico, anote siempre las cifras completas que da el aparato.</p>
+<h2>Cuando solo uno de los dos valores está alto</h2>
+<p>Una máxima alta con la mínima normal se llama hipertensión sistólica aislada. La ESH, la guía china y la japonesa la nombran así cuando la máxima llega al grado 1 y la mínima sigue por debajo de ${h.num(g1.d!)}. Es la forma más frecuente en personas mayores, por la rigidez de las arterias. La situación inversa, con la mínima alta y la máxima normal, aparece más en adultos jóvenes. Las dos se clasifican igual que una hipertensión con ambos valores altos: decide el número que más sube.</p>
+${h.readingTable(152, 76, 'Una máxima alta con la mínima normal, 152/76 mmHg, en las siete guías')}
+<h2>La pantalla del tensiómetro: SYS, DIA y PUL</h2>
+<p>Los aparatos automáticos muestran tres cifras. SYS es la sistólica, DIA la diastólica y PUL, o el dibujo de un corazón, los latidos por minuto. Esa tercera cifra no entra en ninguna clasificación de presión arterial. Muchos modelos añaden un icono de latido irregular o una barra de colores; la barra sigue la escala de un fabricante, que puede no coincidir con la guía que usa su médico, así que conviene fijarse en los números y no en el color.</p>
+<h2>Presión de pulso y presión arterial media</h2>
+<p>De los dos valores se derivan otros dos. La presión de pulso es la resta entre la máxima y la mínima. La presión arterial media es una estimación de la presión promedio durante todo el ciclo cardiaco, que se calcula sumando a la mínima un tercio de la presión de pulso. Ninguna de las siete guías clasifica a las personas por estas dos cifras, pero ayudan a entender por qué dos mediciones con la misma máxima pueden no ser iguales.</p>
+${h.mini('pulse', { t: 'Presión de pulso y presión media de su medición', p: ['s', 'd'], d: { s: 148, d: 72 } })}
+<p>Con ${h.mmHg(148, 72)} la presión de pulso es de ${h.num(h.pulse(148, 72))} mmHg y la media ronda ${h.num(Math.round(h.map(148, 72)))}; con ${h.mmHg(128, 92)}, la diferencia baja a ${h.num(h.pulse(128, 92))}. La primera es típica de arterias que han perdido elasticidad, la segunda de una mínima elevada. Son dos perfiles que el médico mira de forma distinta, aunque ambos acaben en una categoría de hipertensión.</p>
+<h2>Por qué sus valores no son siempre los mismos</h2>
+<p>La presión arterial varía de un latido a otro y, sobre todo, a lo largo del día: baja durante el sueño, sube al despertar, aumenta con el esfuerzo, el estrés, el frío, la cafeína o la vejiga llena. Una diferencia de diez puntos entre dos tomas seguidas no es un error del aparato. Por eso las guías piden repetir y promediar: dos tomas por sesión y varias sesiones en días distintos, como explica la página sobre ${h.a('home-measurement', 'medir la presión arterial en casa')}.</p>
+<h3>Con la edad, la máxima sube y la mínima baja</h3>
+<p>En la encuesta estadounidense ${h.P.adultMeans.survey}, los hombres de ${h.num(h.MEANS[0].from)} a ${h.num(h.MEANS[0].to!)} años tenían de media ${h.mmHg(h.MEANS[0].m[0], h.MEANS[0].m[1])} y los de ${h.num(h.MEANS[2].from)} años o más, ${h.mmHg(h.MEANS[2].m[0], h.MEANS[2].m[1])}: la máxima sube y la mínima vuelve a bajar. Por eso la presión de pulso se ensancha con los años. La página de ${h.a('older-adults', 'presión arterial en adultos mayores')} trata lo que eso cambia en la práctica, y la de ${h.a('high', 'presión arterial alta')} los grados de hipertensión.</p>
+<p>Fuentes: ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('accaha2017')}; ${h.src('nhs-test')}; ${h.src('survey')}.</p>
+`,
+});
