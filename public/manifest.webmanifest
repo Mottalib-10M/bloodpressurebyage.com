@@ -1,7 +1,7 @@
 {
  "name": "Blood Pressure by Age",
  "short_name": "BP by Age",
- "description": "Normal blood pressure by age and sex, with the thresholds of ESC/ESH 2024, ACC/AHA 2017, NICE NG136, China 2024, JSH 2019, WHO 2021 and AAP 2017 side by side.",
+ "description": "Normal blood pressure by age and sex, with the thresholds of ESC 2024, ESH 2023, ACC/AHA 2017, NICE NG136, China 2024, JSH 2019, WHO 2021 and AAP 2017 side by side.",
  "start_url": "/en/",
  "display": "standalone",
  "background_color": "#ffffff",

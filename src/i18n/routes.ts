@@ -20,7 +20,11 @@ const R = (id: string, noindex = false): RouteDef<Locale> => ({ id, paths: Objec
 const CORE: RouteDef<Locale>[] = [
   { id: 'home', paths: { en: '/en/', es: '/es/', fr: '/fr/', de: '/de/' } },
   R('method'), R('about'),
-  R('widget', true), R('contact', true), R('editorial', true), R('privacy', true), R('terms', true), R('cookies', true),
+  R('widget', true), R('contact', true), R('editorial', true),
+  // literal paths: scripts/gen-legal-pages.py reads them from this file
+  { id: 'privacy', paths: { en: '/en/privacy/', es: '/es/privacidad/', fr: '/fr/confidentialite/', de: '/de/datenschutz/' }, noindex: true },
+  { id: 'terms', paths: { en: '/en/legal-notice/', es: '/es/aviso-legal/', fr: '/fr/mentions-legales/', de: '/de/impressum/' }, noindex: true },
+  { id: 'cookies', paths: { en: '/en/cookies/', es: '/es/cookies/', fr: '/fr/cookies/', de: '/de/cookies/' }, noindex: true },
 ];
 const G = (p: (typeof GUIDES)[number]): RouteDef<Locale> => ({ id: p.id, paths: Object.fromEntries(LOCALES.filter((l) => p[l]).map((l) => [l, `/${l}/${p[l]!.slug}/`])) as Partial<Record<Locale, string>> });
 export const ROUTES: RouteDef<Locale>[] = [CORE[0], ...GUIDES.map(G), ...CORE.slice(1)];
