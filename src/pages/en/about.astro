@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, AUTHOR_DESC, CONTACT_EMAIL } from '../../data/site-config';
+import { helpers } from '../../lib/helpers';
+import { profilePageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'en';
+const h = helpers(lang);
+const path = route('about', lang);
+const title = 'Blood Pressure by Age 2026: Who Publishes It and Why';
+const description = 'Blood Pressure by Age is published by Radif Partners, an independent company in France. Not a medical service: sourced thresholds, no account, no device to sell.';
+const n = h.GUIDELINE_IDS.length;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>About this site</h1>
+    <p>{AUTHOR_DESC.en}</p>
+    <h2>Why it exists</h2>
+    <p>Search for a blood pressure chart by age and the first results disagree with each other. One table says 140/90 is normal at 60, another says it is stage 2, and neither names where its numbers come from. The confusion is real but it has a simple cause: there is not one rule. Europe, the United States, the United Kingdom, China and Japan each publish their own guideline, and the same reading lands in a different category depending on which one you read.</p>
+    <p>This site puts the {n} guidelines side by side, with the category each gives to your reading, and keeps apart two things the charts mix up: the thresholds, which do not change with age in adults, and the averages measured in a population survey, which do. It does better than the first search result because that result gives one unsourced table, while this checker classifies your own numbers under every major guideline at once and links each threshold to the text it comes from.</p>
+    <h2>Who publishes it</h2>
+    <p>The site is published by {AUTHOR_NAME}, a company based in France that builds reference tools on published rules. It is not a medical practice, a laboratory or a device maker, and no doctor signs the pages, because the site does not diagnose or advise on treatment: it applies thresholds that scientific societies have published, and names them. Nothing is sold here and no blood pressure monitor is recommended.</p>
+    <LegalIdentity lang={lang} />
+    <h2>What it relies on</h2>
+    <p>The full texts of the ESC 2024 and ESH 2023 guidelines, the 2017 ACC/AHA guideline and its 2025 update, NICE guideline NG136, the 2024 Chinese hypertension guideline, the 2019 guideline of the Japanese Society of Hypertension, the 2021 WHO guideline, the 2017 clinical practice guideline of the American Academy of Pediatrics, and, for pregnancy, ACOG and NICE NG133. Averages by age and sex come from a national survey named on the <a href={route('method', lang)}>method page</a>, with its years.</p>
+    <h2>What it leaves out</h2>
+    <p>It does not estimate cardiovascular risk, which depends on cholesterol, smoking, diabetes and more, and it does not set a treatment target for you: targets depend on your health and are agreed with your doctor. It does not read a 24-hour recording. The <a href={route('editorial', lang)}>editorial policy</a> explains how errors are fixed.</p>
+    <h2>Contact</h2>
+    <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, for corrections and sources. We answer questions about a threshold or a guideline, not about your own readings, which your doctor, nurse or pharmacist can look at with you.</p>
+  </article>
+</PageLayout>

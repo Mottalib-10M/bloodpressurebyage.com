@@ -1,0 +1,64 @@
+---
+/**
+ * Home of one language: the checker first (one reading, seven guidelines), the folded answer, the averages by age and
+ * sex, the guidelines side by side, the body, the pages by subject. Text: src/content/<lang>/_home.ts.
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import Clamp from './Clamp.astro';
+import Tool from './Tool.astro';
+import Body from './Body.astro';
+import { route, hasRoute, type Locale } from '../i18n/routes';
+import { GROUPS, label } from '../i18n/nav';
+import { helpers, sourceOf } from '../lib/helpers';
+import { GUIDES } from '../lib/pages';
+import { HOME } from '../lib/home';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const x = HOME[lang];
+const path = route('home', lang);
+const h = helpers(lang);
+const sources = x.sources.map((k) => sourceOf(k, lang));
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(x.faqs, lang)];
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources}>
+  <header class="mb-4">
+    <h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+    <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
+  </header>
+  <div data-outil data-chrome><Tool kind="bp" idPrefix="home" lang={lang} /></div>
+  <p class="mt-3 text-sm text-navy-600">{x.trust} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('about', lang)} class="underline">{label('about', lang)}</a></p>
+
+  <Clamp text={x.resume(h)} lang={lang} id="clamp-home" class="my-8" />
+
+  <section class="my-10">
+    <h2 class="font-serif text-2xl font-bold text-navy-900">{x.ageTitle}</h2>
+    <div class="prose prose-slate mt-2 max-w-none"><Fragment set:html={x.ageIntro(h)} /></div>
+    <Fragment set:html={h.ageTable()} />
+  </section>
+
+  <section class="my-10">
+    <h2 class="font-serif text-2xl font-bold text-navy-900">{x.glTitle}</h2>
+    <div class="prose prose-slate mt-2 max-w-none"><Fragment set:html={x.glIntro(h)} /></div>
+    <Fragment set:html={h.compareTable()} />
+  </section>
+
+  <Body html={x.body(h)} path={path} lang={lang} />
+
+  <section class="mt-10" data-chrome>
+    <h2 class="font-serif text-2xl font-bold text-navy-900">{x.pagesTitle}</h2>
+    <div class="mt-4 grid gap-x-8 gap-y-6 md:grid-cols-3">
+      {GROUPS.map((g) => {
+        const list = GUIDES.filter((p) => p.group === g.id && hasRoute(p.id, lang));
+        return list.length > 0 && (
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-navy-600">{g.label[lang]}</h3>
+            <ul class="mt-2 divide-y divide-navy-100 text-sm">
+              {list.map((p) => <li class="py-2"><a href={route(p.id, lang)} class="font-medium text-accent-700 underline-offset-2 hover:underline">{p[lang]!.nav}</a><span class="block text-navy-600">{p[lang]!.card}</span></li>)}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,37 @@
+---
+/** Widget page of one language: the iframe code, the conditions, a live preview. noindex. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE_URL } from '../data/site-config';
+import { route, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { breadcrumbSchema } from '../lib/seo';
+import { EMBEDS } from '../lib/embeds';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const TX: Record<Locale, { title: string; description: string; h1: string; lead: string; cond: string; codeTitle: string; other: string }> = {
+  en: { title: 'Embed the blood pressure checker on your site, free', description: 'Clinics, pharmacies, schools and health blogs can embed the checker with one line: one reading, seven guidelines side by side. No cookie, nothing sent to us.', h1: 'Embed the blood pressure checker', lead: 'One line of code. The frame classifies a reading under ESC, ESH, ACC/AHA, NICE, the Chinese and Japanese guidelines and WHO, in your reader’s browser.', cond: 'Conditions: keep the credit line under the frame visible and do not change the frame. It sets no cookie and sends us nothing about your readers. It is not a diagnostic device: please do not present it as one. Questions go through the', codeTitle: 'Code to copy', other: 'Other languages' },
+  es: { title: 'Insertar el verificador de presión arterial en su web', description: 'Clínicas, farmacias, escuelas y blogs de salud pueden insertar el verificador con una línea: una medición, siete guías lado a lado. Sin cookies, sin datos enviados.', h1: 'Insertar el verificador de presión arterial', lead: 'Una línea de código. El marco clasifica una medición según la ESC, la ESH, el ACC/AHA, el NICE, las guías china y japonesa y la OMS, en el navegador de su lector.', cond: 'Condiciones: mantenga visible la línea de crédito bajo el marco y no lo modifique. No instala cookies ni nos envía nada sobre sus lectores. No es un dispositivo de diagnóstico: no lo presente como tal. Preguntas a través de la', codeTitle: 'Código para copiar', other: 'Otros idiomas' },
+  fr: { title: 'Intégrer le vérificateur de tension sur votre site, gratuit', description: 'Cabinets, pharmacies, écoles et blogs santé peuvent intégrer le vérificateur en une ligne : une mesure, sept recommandations côte à côte. Sans cookie, rien envoyé.', h1: 'Intégrer le vérificateur de tension', lead: 'Une ligne de code. Le cadre classe une mesure selon l’ESC, l’ESH, l’ACC/AHA, le NICE, les recommandations chinoise et japonaise et l’OMS, dans le navigateur de votre lecteur.', cond: 'Conditions : laissez visible la ligne de crédit sous le cadre et ne modifiez pas le cadre. Il ne dépose aucun cookie et ne nous transmet rien sur vos lecteurs. Ce n’est pas un dispositif de diagnostic : ne le présentez pas comme tel. Questions via la', codeTitle: 'Code à copier', other: 'Autres langues' },
+  de: { title: 'Blutdruck-Rechner kostenlos auf Ihrer Website einbinden', description: 'Praxen, Apotheken, Schulen und Gesundheitsblogs binden den Rechner mit einer Zeile ein: ein Messwert, sieben Leitlinien nebeneinander. Ohne Cookies, ohne Daten.', h1: 'Den Blutdruck-Rechner einbinden', lead: 'Eine Zeile Code. Der Rahmen ordnet einen Messwert nach ESC, ESH, ACC/AHA, NICE, der chinesischen und japanischen Leitlinie und der WHO ein, im Browser Ihrer Leser.', cond: 'Bedingungen: Die Quellenzeile unter dem Rahmen bleibt sichtbar, der Rahmen wird nicht verändert. Er setzt keine Cookies und übermittelt uns nichts über Ihre Leser. Er ist kein Diagnosegerät und darf nicht als solches dargestellt werden. Fragen über die', codeTitle: 'Code zum Kopieren', other: 'Andere Sprachen' },
+};
+const x = TX[lang];
+const code = (l: Locale) => `<iframe src="${SITE_URL}/embed/${EMBEDS[l].slug}/" title="${EMBEDS[l].title}" width="100%" height="1150" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
+const others = (['en', 'es', 'fr', 'de'] as Locale[]).filter((l) => l !== lang);
+---
+<PageLayout title={x.title} description={x.description} lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: t(lang).breadcrumbHome, path: route('home', lang) }, { name: label('widget', lang), path: route('widget', lang) }])]} breadcrumbs={[{ label: label('widget', lang) }]} showAuthor={false}>
+  <header class="mb-6">
+    <h1 class="font-serif text-3xl font-bold text-navy-900 md:text-4xl">{x.h1}</h1>
+    <p class="mt-3 text-lg text-navy-700">{x.lead}</p>
+  </header>
+  <div class="prose prose-slate max-w-none">
+    <p>{x.cond} <a href={route('contact', lang)}>{label('contact', lang).toLowerCase()}</a>.</p>
+    <h2>{x.codeTitle}</h2>
+    <pre class="overflow-x-auto rounded-lg bg-navy-900 p-4 text-sm text-white"><code>{code(lang)}</code></pre>
+    <h2>{x.other}</h2>
+    {others.map((l) => <pre class="overflow-x-auto rounded-lg bg-navy-900 p-4 text-sm text-white"><code>{code(l)}</code></pre>)}
+  </div>
+  <div class="mt-8 overflow-hidden rounded-xl border border-navy-200">
+    <iframe src={`/embed/${EMBEDS[lang].slug}/`} title={EMBEDS[lang].title} width="100%" height="1150" style="border:0" loading="lazy"></iframe>
+  </div>
+</PageLayout>

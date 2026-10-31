@@ -1,0 +1,29 @@
+---
+/** Embeddable page (iframe): the checker alone, one file per language. noindex, outside the sitemap. */
+import '../../styles/global.css';
+import Tool from '../../components/Tool.astro';
+import { SITE_URL, SITE_NAMES } from '../../data/site-config';
+import { route, type Locale } from '../../i18n/routes';
+import { EMBEDS } from '../../lib/embeds';
+export function getStaticPaths() {
+  return (['en', 'es', 'fr', 'de'] as const).map((lang) => ({ params: { tool: EMBEDS[lang].slug }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Locale };
+const e = EMBEDS[lang];
+const home = `${SITE_URL}${route('home', lang)}`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{e.title}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={home} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <main><Tool kind="bp" idPrefix="embed" lang={lang} /></main>
+    <p class="mt-2 text-center text-xs text-navy-600"><a href={home} target="_blank" rel="noopener" class="underline">{SITE_NAMES[lang]}</a> · {e.credit}</p>
+  </body>
+</html>

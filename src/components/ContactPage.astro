@@ -1,0 +1,57 @@
+---
+/** Contact page of one language. noindex. */
+import PageLayout from '../layouts/PageLayout.astro';
+import LegalIdentity from './LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../data/site-config';
+import { route, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { contactPageSchema } from '../lib/seo';
+import P from '../data/params-2026.json';
+const U = `${P.urgent.s}/${P.urgent.d}`;
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const path = route('contact', lang);
+const TX: Record<Locale, { title: string; description: string; h1: string; mail: string; helpT: string; help: string[]; embed: string; cantT: string; cant: string; pub: string }> = {
+  en: {
+    title: 'Contact Blood Pressure by Age: corrections and sources', description: 'Write to the publisher of Blood Pressure by Age about a threshold, a guideline update or a source. E-mail only; we cannot give medical advice on your own readings.',
+    h1: 'Contact', mail: 'By e-mail only. There is no form and no newsletter: the site sells nothing and has no reason to keep addresses.',
+    helpT: 'Messages that help', help: ['A guideline that has been updated, with the link to the new text.', 'A threshold on a page that differs from the guideline it cites, with the passage.', 'A table that is hard to read on your screen or with a screen reader.'],
+    embed: 'Embedding the checker on a clinic, pharmacy or school site: the code is on the', cantT: 'What we cannot do',
+    cant: `We are not doctors and cannot interpret your readings, adjust a treatment or say whether you have hypertension. Your doctor, nurse or pharmacist can. If a reading is ${U} or more with chest pain, breathlessness, weakness or trouble speaking, call emergency services.`, pub: 'Publisher',
+  },
+  es: {
+    title: 'Contacto de Blood Pressure by Age: correcciones y fuentes', description: 'Escriba al editor de Blood Pressure by Age sobre un umbral, una guía actualizada o una fuente. Solo por correo; no podemos dar consejo médico sobre sus mediciones.',
+    h1: 'Contacto', mail: 'Solo por correo electrónico. No hay formulario ni boletín: el sitio no vende nada y no tiene motivo para guardar direcciones.',
+    helpT: 'Mensajes que ayudan', help: ['Una guía que se ha actualizado, con el enlace al nuevo texto.', 'Un umbral de una página que no coincide con la guía citada, con el pasaje.', 'Una tabla difícil de leer en su pantalla o con un lector de pantalla.'],
+    embed: 'Para insertar el verificador en la web de una clínica, farmacia o escuela, el código está en la página', cantT: 'Lo que no podemos hacer',
+    cant: `No somos médicos: no podemos interpretar sus mediciones, ajustar un tratamiento ni decir si tiene hipertensión. Su médico, enfermera o farmacéutico sí. Con ${U} o más y dolor en el pecho, falta de aire, debilidad o dificultad para hablar, llame a urgencias.`, pub: 'Editor',
+  },
+  fr: {
+    title: 'Contact Blood Pressure by Age : corrections et sources', description: 'Écrire à l’éditeur de Blood Pressure by Age sur un seuil, une recommandation mise à jour ou une source. Par e-mail ; aucun avis médical sur vos propres mesures.',
+    h1: 'Contact', mail: 'Par e-mail uniquement. Ni formulaire ni lettre d’information : le site ne vend rien et n’a aucune raison de conserver des adresses.',
+    helpT: 'Les messages utiles', help: ['Une recommandation mise à jour, avec le lien vers le nouveau texte.', 'Un seuil d’une page qui diffère de la recommandation citée, avec le passage.', 'Un tableau difficile à lire sur votre écran ou avec un lecteur d’écran.'],
+    embed: 'Pour intégrer le vérificateur sur le site d’un cabinet, d’une pharmacie ou d’une école, le code est sur la page', cantT: 'Ce que nous ne pouvons pas faire',
+    cant: `Nous ne sommes pas médecins : nous ne pouvons ni interpréter vos mesures, ni ajuster un traitement, ni dire si vous êtes hypertendu. Votre médecin, votre infirmier ou votre pharmacien le peuvent. À ${U} ou plus avec douleur thoracique, essoufflement, faiblesse ou trouble de la parole, appelez le 15 ou le 112.`, pub: 'Éditeur',
+  },
+  de: {
+    title: 'Kontakt zu Blood Pressure by Age: Korrekturen und Quellen', description: 'Schreiben Sie dem Herausgeber von Blood Pressure by Age zu einem Grenzwert, einer neuen Leitlinie oder einer Quelle. Nur per E-Mail; keine ärztliche Beratung zu Messwerten.',
+    h1: 'Kontakt', mail: 'Nur per E-Mail. Kein Formular, kein Newsletter: Die Website verkauft nichts und hat keinen Grund, Adressen zu speichern.',
+    helpT: 'Hilfreiche Nachrichten', help: ['Eine aktualisierte Leitlinie, mit dem Link zum neuen Text.', 'Ein Grenzwert auf einer Seite, der von der zitierten Leitlinie abweicht, mit der Textstelle.', 'Eine Tabelle, die auf Ihrem Bildschirm oder mit einem Screenreader schwer lesbar ist.'],
+    embed: 'Den Rechner auf der Website einer Praxis, Apotheke oder Schule einbinden: Der Code steht auf der Seite', cantT: 'Was wir nicht leisten können',
+    cant: `Wir sind keine Ärzte: Wir können Ihre Werte nicht deuten, keine Behandlung anpassen und nicht sagen, ob Sie Bluthochdruck haben. Das können Ihre Ärztin, Ihr Arzt oder Ihre Apotheke. Bei ${U} oder mehr mit Brustschmerz, Atemnot, Schwäche oder Sprachstörungen: Notruf 112.`, pub: 'Herausgeber',
+  },
+};
+const x = TX[lang];
+---
+<PageLayout title={x.title} description={x.description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: x.h1, description: x.description, path, lang })]} breadcrumbs={[{ label: x.h1 }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>{x.h1}</h1>
+    <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. {x.mail}</p>
+    <h2>{x.helpT}</h2>
+    <ul>{x.help.map((m) => <li>{m}</li>)}<li>{x.embed} <a href={route('widget', lang)}>{label('widget', lang)}</a>.</li></ul>
+    <h2>{x.cantT}</h2>
+    <p>{x.cant}</p>
+    <h2>{x.pub}</h2>
+    <LegalIdentity lang={lang} />
+  </div>
+</PageLayout>

@@ -1,0 +1,846 @@
+{
+ "_lisezmoi": "Tous les seuils du site vivent ici, jamais en dur dans une page (RECETTE-SITE.md §4). Chaque catégorie : bornes basses s (systolique) et d (diastolique) en mmHg ; null = la catégorie ne s'atteint pas par ce chiffre. Une mesure prend la catégorie la plus haute atteinte par l'un des deux chiffres (règle écrite par chaque recommandation). op 'gt' = strictement supérieur.",
+ "year": 2026,
+ "retrieved_at": "2026-10-31",
+ "valid_from": "2026-01-01",
+ "valid_to": "2026-12-31",
+ "guidelines": {
+  "esc2024": {
+   "year": 2024,
+   "region": "europe",
+   "source": "esc2024",
+   "cats": [
+    {
+     "key": "nonelevated",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "elevated",
+     "s": 120,
+     "d": 70,
+     "level": 2
+    },
+    {
+     "key": "hypertension",
+     "s": 140,
+     "d": 90,
+     "level": 3
+    }
+   ],
+   "home": [
+    {
+     "key": "nonelevated",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "elevated",
+     "s": 120,
+     "d": 70,
+     "level": 2
+    },
+    {
+     "key": "hypertension",
+     "s": 135,
+     "d": 85,
+     "level": 3
+    }
+   ]
+  },
+  "esh2023": {
+   "year": 2023,
+   "region": "europe",
+   "source": "esh2023",
+   "isolated": true,
+   "cats": [
+    {
+     "key": "optimal",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "normal",
+     "s": 120,
+     "d": 80,
+     "level": 1
+    },
+    {
+     "key": "highnormal",
+     "s": 130,
+     "d": 85,
+     "level": 2
+    },
+    {
+     "key": "grade1",
+     "s": 140,
+     "d": 90,
+     "level": 3
+    },
+    {
+     "key": "grade2",
+     "s": 160,
+     "d": 100,
+     "level": 4
+    },
+    {
+     "key": "grade3",
+     "s": 180,
+     "d": 110,
+     "level": 5
+    }
+   ],
+   "home": [
+    {
+     "key": "normal",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "grade1",
+     "s": 135,
+     "d": 85,
+     "level": 3
+    }
+   ],
+   "note": "Tableau lu dans la synthèse ERA de l’ESH 2023 (PMC11139525) ; seuils à domicile ≥ 135/85 lus dans ESC/ESH 2018, identiques à ESC 2024 et Chine 2024."
+  },
+  "accaha": {
+   "year": 2017,
+   "region": "us",
+   "source": "accaha2017",
+   "cats": [
+    {
+     "key": "normal",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "elevated",
+     "s": 120,
+     "d": null,
+     "level": 2
+    },
+    {
+     "key": "stage1",
+     "s": 130,
+     "d": 80,
+     "level": 3
+    },
+    {
+     "key": "stage2",
+     "s": 140,
+     "d": 90,
+     "level": 4
+    },
+    {
+     "key": "severe",
+     "s": 180,
+     "d": 120,
+     "level": 5,
+     "op": "gt"
+    }
+   ],
+   "note": "Catégories de 2017 reprises à l’identique par la recommandation AHA/ACC 2025 (Jones et al., JACC 2025;86:1567, PMID 40815242) ; « severe hypertension » > 180/120 (strict) dans la 2025."
+  },
+  "nice": {
+   "year": 2019,
+   "region": "uk",
+   "source": "nice",
+   "cats": [
+    {
+     "key": "below",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "stage1",
+     "s": 140,
+     "d": 90,
+     "level": 3
+    },
+    {
+     "key": "stage2",
+     "s": 160,
+     "d": 100,
+     "level": 4
+    },
+    {
+     "key": "severe",
+     "s": 180,
+     "d": 120,
+     "level": 5
+    }
+   ],
+   "home": [
+    {
+     "key": "below",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "stage1",
+     "s": 135,
+     "d": 85,
+     "level": 3
+    },
+    {
+     "key": "stage2",
+     "s": 150,
+     "d": 95,
+     "level": 4
+    }
+   ],
+   "note": "Clinique : stade 1 140/90–159/99, stade 2 160/100–179/119, sévère ≥ 180 ou ≥ 120 ; ABPM/HBPM : stade 1 135/85–149/94, stade 2 ≥ 150/95 (extraits nice.org.uk, page en 403 aux robots)."
+  },
+  "china2024": {
+   "year": 2024,
+   "region": "china",
+   "source": "china2024",
+   "isolated": true,
+   "cats": [
+    {
+     "key": "normal",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "highnormal",
+     "s": 120,
+     "d": 80,
+     "level": 2
+    },
+    {
+     "key": "grade1",
+     "s": 140,
+     "d": 90,
+     "level": 3
+    },
+    {
+     "key": "grade2",
+     "s": 160,
+     "d": 100,
+     "level": 4
+    },
+    {
+     "key": "grade3",
+     "s": 180,
+     "d": 110,
+     "level": 5
+    }
+   ],
+   "home": [
+    {
+     "key": "normal",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "grade1",
+     "s": 135,
+     "d": 85,
+     "level": 3
+    }
+   ],
+   "note": "J Geriatr Cardiol 2025;22(1):1-149, PMC11937835 ; diagnostic à 140/90 sur trois jours différents ; domicile ≥ 135/85 sur 5 à 7 jours."
+  },
+  "jsh2019": {
+   "year": 2019,
+   "region": "japan",
+   "source": "jsh2019",
+   "isolated": true,
+   "cats": [
+    {
+     "key": "normal",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "highnormal",
+     "s": 120,
+     "d": null,
+     "level": 2
+    },
+    {
+     "key": "elevated",
+     "s": 130,
+     "d": 80,
+     "level": 2
+    },
+    {
+     "key": "grade1",
+     "s": 140,
+     "d": 90,
+     "level": 3
+    },
+    {
+     "key": "grade2",
+     "s": 160,
+     "d": 100,
+     "level": 4
+    },
+    {
+     "key": "grade3",
+     "s": 180,
+     "d": 110,
+     "level": 5
+    }
+   ],
+   "home": [
+    {
+     "key": "normal",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "highnormal",
+     "s": 115,
+     "d": null,
+     "level": 2
+    },
+    {
+     "key": "elevated",
+     "s": 125,
+     "d": 75,
+     "level": 2
+    },
+    {
+     "key": "grade1",
+     "s": 135,
+     "d": 85,
+     "level": 3
+    },
+    {
+     "key": "grade2",
+     "s": 145,
+     "d": 90,
+     "level": 4
+    },
+    {
+     "key": "grade3",
+     "s": 160,
+     "d": 100,
+     "level": 5
+    }
+   ],
+   "note": "Tableau JSH 2019 (Hypertens Res 2019;42:1235), lu dans Korean Circ J 2019 (PMC6875598). La JSH 2025 existe (Hypertens Res 2026;49:9) ; changement éventuel de classification non vérifié."
+  },
+  "who2021": {
+   "year": 2021,
+   "region": "world",
+   "source": "who2021",
+   "cats": [
+    {
+     "key": "below",
+     "s": 0,
+     "d": 0,
+     "level": 1
+    },
+    {
+     "key": "hypertension",
+     "s": 140,
+     "d": 90,
+     "level": 3
+    }
+   ],
+   "note": "Diagnostic ≥ 140 et/ou ≥ 90 sur deux jours différents (fiche OMS du 25/09/2025) ; traitement aussi à 130–139 de systolique en cas de maladie cardiovasculaire."
+  }
+ },
+ "sources": {
+  "esc2024": {
+   "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+   "label": {
+    "en": "2024 ESC Guidelines for the management of elevated blood pressure and hypertension (Eur Heart J 2024;45:3912)",
+    "es": "Guías ESC 2024 sobre presión arterial elevada e hipertensión (Eur Heart J 2024;45:3912)",
+    "fr": "Recommandations ESC 2024 sur la pression artérielle élevée et l’hypertension (Eur Heart J 2024;45:3912)",
+    "de": "ESC-Leitlinie 2024 zu erhöhtem Blutdruck und Hypertonie (Eur Heart J 2024;45:3912)"
+   }
+  },
+  "esh2023": {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37345492/",
+   "label": {
+    "en": "2023 ESH Guidelines for the management of arterial hypertension (J Hypertens 2023;41:1874)",
+    "es": "Guías ESH 2023 para el manejo de la hipertensión arterial (J Hypertens 2023;41:1874)",
+    "fr": "Recommandations ESH 2023 pour la prise en charge de l’hypertension artérielle (J Hypertens 2023;41:1874)",
+    "de": "ESH-Leitlinie 2023 zur Behandlung der arteriellen Hypertonie (J Hypertens 2023;41:1874)"
+   }
+  },
+  "accaha2017": {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29133356/",
+   "label": {
+    "en": "2017 ACC/AHA Guideline for high blood pressure in adults (Hypertension 2018;71:e13)",
+    "es": "Guía ACC/AHA 2017 sobre presión arterial alta en adultos (Hypertension 2018;71:e13)",
+    "fr": "Recommandation ACC/AHA 2017 sur l’hypertension de l’adulte (Hypertension 2018;71:e13)",
+    "de": "ACC/AHA-Leitlinie 2017 zu Bluthochdruck bei Erwachsenen (Hypertension 2018;71:e13)"
+   }
+  },
+  "aha2025": {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40815242/",
+   "label": {
+    "en": "2025 AHA/ACC High Blood Pressure Guideline (J Am Coll Cardiol 2025;86:1567)",
+    "es": "Guía AHA/ACC 2025 sobre presión arterial alta (J Am Coll Cardiol 2025;86:1567)",
+    "fr": "Recommandation AHA/ACC 2025 sur l’hypertension (J Am Coll Cardiol 2025;86:1567)",
+    "de": "AHA/ACC-Leitlinie 2025 zu Bluthochdruck (J Am Coll Cardiol 2025;86:1567)"
+   }
+  },
+  "nice": {
+   "url": "https://www.nice.org.uk/guidance/ng136",
+   "label": {
+    "en": "NICE guideline NG136: Hypertension in adults, diagnosis and management",
+    "es": "Guía NICE NG136: hipertensión en adultos, diagnóstico y manejo",
+    "fr": "Recommandation NICE NG136 : hypertension de l’adulte, diagnostic et prise en charge",
+    "de": "NICE-Leitlinie NG136: Hypertonie bei Erwachsenen, Diagnose und Behandlung"
+   }
+  },
+  "china2024": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11937835/",
+   "label": {
+    "en": "Chinese Guidelines for the Prevention and Treatment of Hypertension, 2024 revision (J Geriatr Cardiol 2025;22:1)",
+    "es": "Guías chinas de prevención y tratamiento de la hipertensión, revisión 2024 (J Geriatr Cardiol 2025;22:1)",
+    "fr": "Recommandations chinoises de prévention et de traitement de l’hypertension, révision 2024 (J Geriatr Cardiol 2025;22:1)",
+    "de": "Chinesische Leitlinie zu Prävention und Behandlung der Hypertonie, Revision 2024 (J Geriatr Cardiol 2025;22:1)"
+   }
+  },
+  "jsh2019": {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31375757/",
+   "label": {
+    "en": "Japanese Society of Hypertension Guidelines for the Management of Hypertension, JSH 2019 (Hypertens Res 2019;42:1235)",
+    "es": "Guías de la Sociedad Japonesa de Hipertensión, JSH 2019 (Hypertens Res 2019;42:1235)",
+    "fr": "Recommandations de la Société japonaise d’hypertension, JSH 2019 (Hypertens Res 2019;42:1235)",
+    "de": "Leitlinie der Japanischen Hypertonie-Gesellschaft, JSH 2019 (Hypertens Res 2019;42:1235)"
+   }
+  },
+  "who2021": {
+   "url": "https://www.who.int/publications/i/item/9789240033986",
+   "label": {
+    "en": "WHO Guideline for the pharmacological treatment of hypertension in adults (2021)",
+    "es": "Directriz de la OMS para el tratamiento farmacológico de la hipertensión en adultos (2021)",
+    "fr": "Ligne directrice de l’OMS sur le traitement médicamenteux de l’hypertension de l’adulte (2021)",
+    "de": "WHO-Leitlinie zur medikamentösen Behandlung der Hypertonie bei Erwachsenen (2021)"
+   }
+  },
+  "who-fact": {
+   "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+   "label": {
+    "en": "WHO fact sheet: Hypertension",
+    "es": "Nota descriptiva de la OMS: hipertensión",
+    "fr": "Aide-mémoire de l’OMS : hypertension",
+    "de": "WHO-Faktenblatt: Hypertonie"
+   }
+  },
+  "aap2017": {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28827377/",
+   "label": {
+    "en": "AAP 2017 Clinical Practice Guideline for High Blood Pressure in Children and Adolescents (Pediatrics 2017;140:e20171904)",
+    "es": "Guía de práctica clínica AAP 2017 sobre presión arterial alta en niños y adolescentes (Pediatrics 2017;140:e20171904)",
+    "fr": "Recommandation de pratique clinique AAP 2017 sur l’hypertension de l’enfant et de l’adolescent (Pediatrics 2017;140:e20171904)",
+    "de": "AAP-Leitlinie 2017 zu Bluthochdruck bei Kindern und Jugendlichen (Pediatrics 2017;140:e20171904)"
+   }
+  },
+  "nhs-low": {
+   "url": "https://www.nhs.uk/conditions/low-blood-pressure-hypotension/",
+   "label": {
+    "en": "NHS: Low blood pressure (hypotension)",
+    "es": "NHS: presión arterial baja (hipotensión)",
+    "fr": "NHS : tension artérielle basse (hypotension)",
+    "de": "NHS: Niedriger Blutdruck (Hypotonie)"
+   }
+  },
+  "nhs-test": {
+   "url": "https://www.nhs.uk/conditions/blood-pressure-test/",
+   "label": {
+    "en": "NHS: Blood pressure test",
+    "es": "NHS: prueba de presión arterial",
+    "fr": "NHS : mesure de la tension artérielle",
+    "de": "NHS: Blutdruckmessung"
+   }
+  },
+  "ortho-consensus": {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21431947/",
+   "label": {
+    "en": "Consensus statement on the definition of orthostatic hypotension (Clin Auton Res 2011;21:69)",
+    "es": "Declaración de consenso sobre la definición de hipotensión ortostática (Clin Auton Res 2011;21:69)",
+    "fr": "Déclaration de consensus sur la définition de l’hypotension orthostatique (Clin Auton Res 2011;21:69)",
+    "de": "Konsenserklärung zur Definition der orthostatischen Hypotonie (Clin Auton Res 2011;21:69)"
+   }
+  },
+  "acog": {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32443079/",
+   "label": {
+    "en": "ACOG Practice Bulletin 222: Gestational hypertension and preeclampsia (Obstet Gynecol 2020;135:e237)",
+    "es": "Boletín de práctica ACOG 222: hipertensión gestacional y preeclampsia (Obstet Gynecol 2020;135:e237)",
+    "fr": "Bulletin de pratique ACOG 222 : hypertension gestationnelle et prééclampsie (Obstet Gynecol 2020;135:e237)",
+    "de": "ACOG Practice Bulletin 222: Gestationshypertonie und Präeklampsie (Obstet Gynecol 2020;135:e237)"
+   }
+  },
+  "nice-ng133": {
+   "url": "https://www.nice.org.uk/guidance/ng133",
+   "label": {
+    "en": "NICE guideline NG133: Hypertension in pregnancy",
+    "es": "Guía NICE NG133: hipertensión en el embarazo",
+    "fr": "Recommandation NICE NG133 : hypertension pendant la grossesse",
+    "de": "NICE-Leitlinie NG133: Hypertonie in der Schwangerschaft"
+   }
+  },
+  "nichd-pe": {
+   "url": "https://www.nichd.nih.gov/health/topics/preeclampsia/conditioninfo/diagnosed",
+   "label": {
+    "en": "NICHD: How do health care providers diagnose preeclampsia?",
+    "es": "NICHD: cómo se diagnostica la preeclampsia",
+    "fr": "NICHD : comment diagnostique-t-on la prééclampsie",
+    "de": "NICHD: Wie wird Präeklampsie diagnostiziert?"
+   }
+  },
+  "survey": {
+   "url": "https://www.cdc.gov/nchs/data/nhsr/nhsr035.pdf",
+   "label": {
+    "en": "CDC/NCHS, National Health Statistics Reports No. 35: blood pressure of US adults, NHANES 2001–2008",
+    "es": "CDC/NCHS, National Health Statistics Reports n.º 35: presión arterial de adultos en EE. UU., NHANES 2001–2008",
+    "fr": "CDC/NCHS, National Health Statistics Reports n° 35 : tension des adultes aux États-Unis, NHANES 2001–2008",
+    "de": "CDC/NCHS, National Health Statistics Reports Nr. 35: Blutdruck Erwachsener in den USA, NHANES 2001–2008"
+   }
+  },
+  "prevalence": {
+   "url": "https://www.cdc.gov/nchs/products/databriefs/db511.htm",
+   "label": {
+    "en": "CDC/NCHS Data Brief No. 511: Hypertension prevalence, awareness, treatment and control, 2021–2023",
+    "es": "CDC/NCHS Data Brief n.º 511: prevalencia, conocimiento, tratamiento y control de la hipertensión, 2021–2023",
+    "fr": "CDC/NCHS Data Brief n° 511 : prévalence, connaissance, traitement et contrôle de l’hypertension, 2021–2023",
+    "de": "CDC/NCHS Data Brief Nr. 511: Prävalenz, Bekanntheit, Behandlung und Kontrolle der Hypertonie, 2021–2023"
+   }
+  },
+  "cdc-measure": {
+   "url": "https://www.cdc.gov/high-blood-pressure/measure/index.html",
+   "label": {
+    "en": "CDC: Measuring your blood pressure at home",
+    "es": "CDC: cómo medir la presión arterial en casa",
+    "fr": "CDC : mesurer sa tension à domicile",
+    "de": "CDC: Blutdruck zu Hause messen"
+   }
+  }
+ },
+ "urgent": {
+  "s": 180,
+  "d": 120,
+  "source": "nice",
+  "note": "NICE : sévère ≥ 180 ou ≥ 120 ; AHA/ACC 2025 : severe > 180/120."
+ },
+ "low": {
+  "s": 90,
+  "d": 60,
+  "source": "nhs-low",
+  "note": "NHS : « a reading of less than 90/60mmHg », page revue le 11/07/2023."
+ },
+ "orthostatic": {
+  "s": 20,
+  "d": 10,
+  "minutes": 3,
+  "source": "ortho-consensus",
+  "note": "Freeman et al. 2011 ; ESC 2024 : mesure à 1 et/ou 3 min après le lever, baisse ≥ 20/10."
+ },
+ "pregnancy": {
+  "htn": {
+   "s": 140,
+   "d": 90
+  },
+  "severe": {
+   "s": 160,
+   "d": 110
+  },
+  "weeks": 20,
+  "repeatHours": 4,
+  "source": [
+   "acog",
+   "nice-ng133"
+  ]
+ },
+ "adultMeans": {
+  "survey": "NHANES 2001–2008",
+  "country": "United States",
+  "measuredBy": "physician, average of up to three readings",
+  "source": "survey",
+  "rows": [
+   {
+    "from": 18,
+    "to": 39,
+    "m": [
+     119,
+     70
+    ],
+    "f": [
+     110,
+     68
+    ]
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "m": [
+     124,
+     77
+    ],
+    "f": [
+     122,
+     74
+    ]
+   },
+   {
+    "from": 60,
+    "to": null,
+    "m": [
+     133,
+     69
+    ],
+    "f": [
+     139,
+     68
+    ]
+   }
+  ],
+  "all": {
+   "m": [
+    124,
+    72
+   ],
+   "f": [
+    121,
+    70
+   ],
+   "both": [
+    122,
+    71
+   ]
+  }
+ },
+ "children": {
+  "adultAge": 13,
+  "minAge": 1,
+  "plus": 12,
+  "source": "aap2017",
+  "note": "Tableau 6 de l’AAP 2017 (90e percentile au 5e percentile de taille), lu via MSD Manuals ; PAD des filles de 1 an : 54 (original, à relire) ou 57 (MSD). Tables 4 et 5 non reprises (non vérifiées).",
+  "ceilings": {
+   "elevated": [
+    120,
+    80
+   ],
+   "stage1": [
+    130,
+    80
+   ],
+   "stage2": [
+    140,
+    90
+   ]
+  },
+  "adolescent": {
+   "elevated": [
+    120,
+    null
+   ],
+   "stage1": [
+    130,
+    80
+   ],
+   "stage2": [
+    140,
+    90
+   ]
+  },
+  "screening": {
+   "1": {
+    "m": [
+     98,
+     52
+    ],
+    "f": [
+     98,
+     54
+    ]
+   },
+   "2": {
+    "m": [
+     100,
+     55
+    ],
+    "f": [
+     101,
+     58
+    ]
+   },
+   "3": {
+    "m": [
+     101,
+     58
+    ],
+    "f": [
+     102,
+     60
+    ]
+   },
+   "4": {
+    "m": [
+     102,
+     60
+    ],
+    "f": [
+     103,
+     62
+    ]
+   },
+   "5": {
+    "m": [
+     103,
+     63
+    ],
+    "f": [
+     104,
+     64
+    ]
+   },
+   "6": {
+    "m": [
+     105,
+     66
+    ],
+    "f": [
+     105,
+     67
+    ]
+   },
+   "7": {
+    "m": [
+     106,
+     68
+    ],
+    "f": [
+     106,
+     68
+    ]
+   },
+   "8": {
+    "m": [
+     107,
+     69
+    ],
+    "f": [
+     107,
+     69
+    ]
+   },
+   "9": {
+    "m": [
+     107,
+     70
+    ],
+    "f": [
+     108,
+     71
+    ]
+   },
+   "10": {
+    "m": [
+     108,
+     72
+    ],
+    "f": [
+     109,
+     72
+    ]
+   },
+   "11": {
+    "m": [
+     110,
+     74
+    ],
+    "f": [
+     111,
+     74
+    ]
+   },
+   "12": {
+    "m": [
+     113,
+     75
+    ],
+    "f": [
+     114,
+     75
+    ]
+   },
+   "13": {
+    "m": [
+     120,
+     80
+    ],
+    "f": [
+     120,
+     80
+    ]
+   }
+  }
+ },
+ "prevalence": {
+  "survey": "NHANES August 2021–August 2023",
+  "definition": "≥ 130/80 or treated",
+  "source": "prevalence",
+  "rows": [
+   {
+    "from": 18,
+    "to": 39,
+    "all": 0.234,
+    "m": 0.3,
+    "f": 0.164
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "all": 0.525,
+    "m": 0.559,
+    "f": 0.49
+   },
+   {
+    "from": 60,
+    "to": null,
+    "all": 0.716,
+    "m": 0.727,
+    "f": 0.706
+   }
+  ],
+  "all": {
+   "all": 0.477,
+   "m": 0.508,
+   "f": 0.446
+  },
+  "aware": 0.592,
+  "treated": 0.512,
+  "controlled": 0.207
+ },
+ "homeProtocol": {
+  "days": {
+   "min": 3,
+   "max": 7
+  },
+  "perSession": 2,
+  "gapMinutes": [
+   1,
+   2
+  ],
+  "restMinutes": 5,
+  "avoidMinutes": 30,
+  "source": [
+   "esc2024",
+   "cdc-measure"
+  ]
+ }
+}

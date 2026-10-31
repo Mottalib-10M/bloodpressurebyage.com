@@ -1,0 +1,34 @@
+{
+ "accent": "#9F1D35",
+ "symbol": "BP",
+ "variants": [
+  {
+   "file": "og-en.png",
+   "title": "Blood pressure by age\none reading, six guidelines",
+   "subtitle": "ESC/ESH 2024 · ACC/AHA 2017 · NICE · China 2024 · JSH 2019 · WHO",
+   "badge": "Sourced thresholds, no sign-up",
+   "brand": "Blood Pressure by Age"
+  },
+  {
+   "file": "og-es.png",
+   "title": "Presión arterial normal\nuna medición, seis guías",
+   "subtitle": "ESC/ESH 2024 · ACC/AHA 2017 · NICE · China 2024 · JSH 2019 · OMS",
+   "badge": "Umbrales con fuente, sin registro",
+   "brand": "Blood Pressure by Age"
+  },
+  {
+   "file": "og-fr.png",
+   "title": "Tension normale par âge\nune mesure, six recommandations",
+   "subtitle": "ESC/ESH 2024 · ACC/AHA 2017 · NICE · Chine 2024 · JSH 2019 · OMS",
+   "badge": "Seuils sourcés, sans inscription",
+   "brand": "Blood Pressure by Age"
+  },
+  {
+   "file": "og-de.png",
+   "title": "Blutdruck Tabelle nach Alter\nein Messwert, sechs Leitlinien",
+   "subtitle": "ESC/ESH 2024 · ACC/AHA 2017 · NICE · China 2024 · JSH 2019 · WHO",
+   "badge": "Belegte Grenzwerte, ohne Anmeldung",
+   "brand": "Blood Pressure by Age"
+  }
+ ]
+}
