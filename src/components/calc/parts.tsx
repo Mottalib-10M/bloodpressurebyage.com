@@ -1,5 +1,6 @@
 /** Pieces the trame kit (kit.tsx) does not have: toggles and share link. */
 import { useState } from 'react';
+import { encodeState } from '../../lib/url-state';
 import type { Lang } from '../../lib/format';
 
 /** Two to four options filling the whole frame (RECETTE §10.3). */
@@ -23,10 +24,10 @@ const SHARE: Record<Lang, { copied: string; copy: string; print: string; how: st
   fr: { copied: 'Lien copié', copy: 'Copier le lien', print: 'Imprimer', how: 'Notre méthode' },
   de: { copied: 'Link kopiert', copy: 'Link kopieren', print: 'Drucken', how: 'So ordnen wir ein' },
 };
-export function ShareRow({ methodHref, note, lang = 'en' }: { methodHref?: string; note?: string; lang?: Lang }) {
+export function ShareRow({ methodHref, note, values, lang = 'en' }: { values: Record<string, string | number>; methodHref?: string; note?: string; lang?: Lang }) {
   const [copied, setCopied] = useState(false);
   const s = SHARE[lang];
-  const copy = () => { try { navigator.clipboard?.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* no clipboard */ } };
+  const copy = () => { try { navigator.clipboard?.writeText(`${window.location.origin}${window.location.pathname}?${encodeState(values)}`); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* no clipboard */ } };
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-600">
       <button type="button" onClick={copy} className="underline hover:text-navy-900">{copied ? s.copied : s.copy}</button>
