@@ -27,7 +27,9 @@ export function rangeOf(cats: Cat[], i: number, lang: Lang): string {
   const n = (x: number) => formatNumber(x, 0, lang);
   const one = (which: 's' | 'd') => {
     const b = band(cats, i, which);
-    if (i === 0 || b.lo === null) return b.hi === null ? '' : `< ${n(b.hi)}`;
+    // Categories that one number cannot reach (AHA/ACC elevated, JSH high-normal: systolic only) still cap it: « 120–129 / < 80 ».
+    const cap = b.hi ?? cats.slice(i + 1).find((c) => c[which] !== null)?.[which] ?? null;
+    if (i === 0 || b.lo === null) return cap === null ? '' : `< ${n(cap)}`;
     const ge = b.op === 'gt' ? '>' : '≥';
     return b.hi === null ? `${ge} ${n(b.lo)}` : `${n(b.op === 'gt' ? b.lo + 1 : b.lo)}–${n(b.hi - 1)}`;
   };

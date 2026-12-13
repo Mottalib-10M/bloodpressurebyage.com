@@ -44,7 +44,7 @@ ${h.table(['Alter', 'Frauen, Mittel', 'Männer, Mittel', 'Frauen mit Hypertonie'
 ${h.box('Typische Beschwerden fehlen oft', `<p>Bluthochdruck macht bei Frauen wie bei Männern lange keine Beschwerden. Kopfschmerz, Schwindel oder Nasenbluten sind unspezifisch. Liegt Ihr Wert bei wiederholten Messungen ab ${h.mmHg(h.lo('esh2023', 'highnormal').s!, h.lo('esh2023', 'highnormal').d!)}, sprechen Sie Ihre Hausärztin darauf an.</p>`)}
 <h2>Niedrige Werte bei jungen Frauen</h2>
 <p>Viele junge, schlanke Frauen messen Werte knapp über ${h.mmHg(h.LOW.s, h.LOW.d)} und fragen sich, ob das zu wenig ist. Solange keine Beschwerden auftreten, sehen Ärztinnen darin keinen Befund. Kurzes Schwarzsehen beim schnellen Aufstehen ist häufig und meist harmlos. Ohnmachtsanfälle, Stürze oder ein plötzlicher Abfall gegenüber den gewohnten Werten gehören dagegen ärztlich abgeklärt. Mehr dazu auf der Seite ${h.a('low', 'niedriger Blutdruck')}. Wie sich die Werte von Männern entwickeln, zeigt die Seite ${h.a('men', 'Blutdruck bei Männern')}.</p>
-<p>Quellen: ${h.src('survey')}; ${h.src('prevalence')}; ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('accaha2017')}.</p>
+<p>Quellen: ${h.src('survey')}; ${h.src('prevalence')}; ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('aha2025')}.</p>
 `;
   },
 });

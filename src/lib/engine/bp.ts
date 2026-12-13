@@ -2,10 +2,10 @@
  * Blood pressure engine: pure functions, every threshold read from src/data/params-2026.json.
  *
  * Rule shared by every guideline used here: when the systolic and the diastolic value fall in different
- * categories, the reading takes the higher one (ESC 2024, ESH 2023, ACC/AHA 2017, JSH 2019, China 2024,
+ * categories, the reading takes the higher one (ESC 2024, ESH 2023, AHA/ACC 2025, JSH 2025, China 2024,
  * NICE NG136 "and/or"). A category is reached by a number when that number is at or above its lower
  * bound (`op: 'gt'`: strictly above). A bound of null means the category is not reached by that number
- * (ACC/AHA "elevated" is systolic only).
+ * (AHA/ACC "elevated" is systolic only).
  */
 import P from '../../data/params-2026.json';
 
@@ -52,7 +52,7 @@ export function band(cats: Cat[], i: number, which: 's' | 'd'): { lo: number | n
   const lo = i === 0 ? null : c[which];
   if (i > 0 && c[which] === null) return { lo: null, hi: null, op: 'ge' };
   let hi: number | null = null;
-  for (let j = i + 1; j < cats.length; j++) if (cats[j][which] !== null) { hi = cats[j][which]; break; }
+  for (let j = i + 1; j < cats.length; j++) if (cats[j][which] !== null) { hi = cats[j][which]! + (cats[j].op === 'gt' ? 1 : 0); break; } // 'gt' : la borne appartient encore à la catégorie du dessous
   return { lo, hi, op: c.op ?? 'ge' };
 }
 
@@ -76,7 +76,7 @@ export const valid = (sys: number, dia: number) => sys > 0 && dia > 0 && sys > d
 
 /* ---------- adults: averages by age and sex (survey) ---------- */
 export interface AgeRow { from: number; to: number | null; m: [number, number]; f: [number, number] }
-export const ADULT_MEANS = (P.adultMeans as { rows: AgeRow[] }).rows;
+export const ADULT_MEANS = (P.adultMeans as unknown as { rows: AgeRow[] }).rows;
 export function meansFor(age: number): AgeRow | undefined {
   return ADULT_MEANS.find((r) => age >= r.from && (r.to === null || age <= r.to));
 }

@@ -44,7 +44,7 @@ ${h.box('Notfall: wann 112?', `<p>Ab ${h.mmHg(h.P.urgent.s, h.P.urgent.d)}: ${h.
 <p>Wer im deutschsprachigen Raum lebt, isst den größten Teil seines Salzes, ohne es zu merken: in Brot und Brötchen, Wurst, Käse, Fertigsuppen und Gerichten aus der Kantine. Hier anzusetzen bringt oft mehr, als den Salzstreuer wegzustellen. Hinzu kommen regelmäßige Bewegung, bei der man leicht ins Schwitzen kommt, weniger Bier und Wein, mehr Gemüse, Obst und Hülsenfrüchte sowie ausreichend Schlaf. Die Leitlinien empfehlen diese Schritte bei jedem Grad, auch wenn zusätzlich Medikamente nötig sind. Sie ersetzen eine verordnete Behandlung nicht, verbessern aber fast immer die Wirkung.</p>
 <h2>Wie oft Bluthochdruck vorkommt</h2>
 <p>Das ${h.src('who-fact', 'Faktenblatt der WHO')} zählt Bluthochdruck zu den wichtigsten Ursachen vorzeitiger Todesfälle weltweit und schätzt, dass ein großer Teil der Betroffenen nichts davon weiß. In den USA erfüllten nach der Auswertung 2021 bis 2023 ${h.pct(h.P.prevalence.all.all)} der Erwachsenen die dortige, strengere Definition; nur ${h.pct(h.P.prevalence.controlled)} der Betroffenen hatten ihren Blutdruck im Griff. Für Europa nutzen Studien andere Definitionen, die Zahlen sind daher nicht direkt vergleichbar. Wie die einzelnen Länder die Grenze ziehen, zeigt die Seite ${h.a('guidelines', 'Grenzwerte im Vergleich')}; was mit den Jahren geschieht, die Seite ${h.a('older-adults', 'Blutdruck im Alter')}.</p>
-<p>Quellen: ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('accaha2017')}; ${h.src('nice')}; ${h.src('who2021')}; ${h.src('prevalence')}.</p>
+<p>Quellen: ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('aha2025')}; ${h.src('nice')}; ${h.src('who2021')}; ${h.src('prevalence')}.</p>
 `;
   },
 });

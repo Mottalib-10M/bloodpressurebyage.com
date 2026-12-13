@@ -12,7 +12,7 @@ export default definePage({
   title: 'Blutdruckwerte 2026: Oberer und unterer Wert richtig lesen',
   description: 'Blutdruckwerte 2026 verstehen: was systolisch und diastolisch heißt, wie man Pulsdruck und Mitteldruck berechnet und welcher der Werte die Stufe bestimmt.',
   h1: 'Blutdruckwerte: was die beiden Zahlen bedeuten',
-  intro: 'Geben Sie oberen und unteren Wert ein: Der Rechner zeigt Pulsdruck, mittleren arteriellen Druck und die Stufe nach ESH 2023.',
+  intro: `Blutdruckwerte bestehen aus zwei Zahlen. Geben Sie beide ein: Der Rechner zeigt Pulsdruck, mittleren arteriellen Druck und die Stufe nach ESH 2023.`,
   resume: `Jeder Blutdruckwert besteht aus zwei Zahlen in Millimeter Quecksilbersäule (mmHg). Der obere, systolische Wert ist der Druck in den Arterien, während das Herz sich zusammenzieht und Blut auswirft. Der untere, diastolische Wert ist der Druck, der in der Entspannungsphase zwischen zwei Schlägen bleibt. Ein Messwert von ${K.mmHg(126, 82)} bedeutet also 126 in der Spitze und 82 in der Pause. Für die Einordnung zählt der höhere der beiden: Nach der ESH-Leitlinie 2023 reicht ein oberer Wert ab ${K.num(esh('grade1').s!)} oder ein unterer ab ${K.num(esh('grade1').d!)}, damit eine Messung im Bereich der Hypertonie Grad 1 liegt. Die Differenz der beiden Zahlen heißt Pulsdruck, bei ${K.mmHg(126, 82)} sind das ${K.num(K.pulse(126, 82))} mmHg. Sie sagt etwas über die Elastizität der großen Gefäße. Keine einzelne Zahl ist eine Diagnose; Ärztinnen und Ärzte beurteilen immer mehrere Messungen an verschiedenen Tagen.`,
   faqs: [
     { q: 'Welcher Blutdruckwert ist wichtiger, der obere oder der untere?', a: `Beide zählen, aber in unterschiedlichen Lebensphasen. Bis etwa zur Lebensmitte ist ein erhöhter unterer Wert häufig das erste Zeichen. Später steigt vor allem der obere Wert, während der untere oft sogar sinkt. Für die Einstufung nach ESH entscheidet stets der höhere der beiden: ${K.mmHg(esh('grade1').s!, 78)} ist ebenso Hypertonie Grad 1 wie ${K.mmHg(128, esh('grade1').d!)}.` },
@@ -28,7 +28,7 @@ export default definePage({
 <p>Auf dem Display eines Oberarmgeräts stehen meist drei Zahlen: oben der systolische Wert, darunter der diastolische und daneben der Puls in Schlägen pro Minute. Die ersten beiden sind der eigentliche Blutdruck. Systolisch kommt vom griechischen Wort für Zusammenziehen, diastolisch vom Wort für Ausdehnen. Der obere Wert ist der Gipfel der Druckwelle, wenn die linke Herzkammer Blut in die Hauptschlagader presst; der untere Wert ist der Rest, der in den Gefäßen bleibt, während das Herz sich neu füllt.</p>
 <p>Die Einheit mmHg stammt aus der Zeit der Quecksilbergeräte: Ein Druck von 100 mmHg hebt eine Quecksilbersäule um 100 Millimeter. Moderne Geräte messen elektronisch, die Einheit ist geblieben. Schreibweisen wie „120 zu 80“ oder „120 über 80“ meinen dasselbe.</p>
 ${h.mini('pulse', { t: 'Pulsdruck und Mitteldruck Ihres Werts', p: ['s', 'd'], d: { s: 134, d: 82 } })}
-<h2>Beispiele: wie die Stufe aus zwei Zahlen entsteht</h2>
+<h2>Blutdruckwerte einordnen: wie die Stufe aus zwei Zahlen entsteht</h2>
 <p>Jede Leitlinie ordnet beide Zahlen getrennt ein und nimmt dann die höhere Stufe. Die folgende Übersicht zeigt einige typische Messwerte, wie sie in der Hausarztpraxis vorkommen, mit Pulsdruck und Stufe nach ESH 2023.</p>
 ${h.table(['Messwert (mmHg)', 'Pulsdruck', 'Mitteldruck', 'Stufe nach ESH 2023'], ex.map(([s, d]) => [`${h.num(s)}/${h.num(d)}`, `${h.num(h.pulse(s, d))} mmHg`, `${h.num(Math.round(h.map(s, d)))} mmHg`, h.classify('esh2023', s, d).name]), 'Beispielwerte, eingeordnet nach ESH 2023 (Praxismessung)', ['l', 'r', 'r', 'l'])}
 <p>Beim Wert ${h.mmHg(128, 92)} entscheidet allein der untere Wert: Oben läge die Messung im Normalbereich, unten überschreitet sie die Grenze von ${h.num(e('grade1').d!)}. Bei ${h.mmHg(148, 86)} ist es umgekehrt. Viele Tabellen im Netz zeigen nur einen der beiden Werte pro Zeile und führen damit in die Irre.</p>
@@ -43,7 +43,7 @@ ${h.box('Der dritte Wert auf dem Display', `<p>Die Zahl mit dem Herzsymbol ist d
 <h2>Ein Wert ist eine Momentaufnahme</h2>
 <p>Der Blutdruck ist kein fester Wert wie die Körpergröße. Er steigt beim Treppensteigen, beim Telefonieren, nach einem Espresso und vor einer Prüfung, er sinkt im Schlaf deutlich ab. Eine Einzelmessung sagt deshalb wenig. Der britische Gesundheitsdienst NHS beschreibt, dass bei einem auffälligen Praxiswert zunächst über mehrere Tage zu Hause oder mit einem Langzeitgerät nachgemessen wird, bevor eine Diagnose fällt.</p>
 <p>Für die Selbstmessung empfiehlt die ESC ${h.num(h.P.homeProtocol.perSession)} Messungen im Abstand von ${h.num(h.P.homeProtocol.gapMinutes[0])} bis ${h.num(h.P.homeProtocol.gapMinutes[1])} Minuten, morgens und abends, an ${h.num(h.P.homeProtocol.days.min)} bis ${h.num(h.P.homeProtocol.days.max)} Tagen. Erst der Mittelwert ergibt einen Blutdruckwert, den man mit den Tabellen vergleichen kann. Wie die einzelnen Leitlinien diesen Wert einordnen, zeigt die Seite ${h.a('guidelines', 'Blutdruck-Grenzwerte im Vergleich')}; welche Werte als gesund gelten, die Seite ${h.a('normal', 'normaler Blutdruck')}.</p>
-<p>Quellen: ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('accaha2017')}; ${h.src('nhs-test')}.</p>
+<p>Quellen: ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('aha2025')}; ${h.src('nhs-test')}.</p>
 `;
   },
 });

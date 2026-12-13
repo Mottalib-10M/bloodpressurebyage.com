@@ -20,10 +20,10 @@ const S = (x: V[string]) => String(x);
 const MM = 'mmHg';
 const URG = (P as unknown as { urgent: { s: number; d: number } }).urgent;
 
-const sysIn = (lang: Lang, a: V, id = 's', label?: string): Input => ({ id, label: label ?? T(lang)('Systolic (top number)', 'Sistólica (máxima)', 'Systolique (le grand chiffre)', 'Systolisch (oberer Wert)'), def: N(a[id] ?? 120), unit: MM, max: 300 });
-const diaIn = (lang: Lang, a: V, id = 'd', label?: string): Input => ({ id, label: label ?? T(lang)('Diastolic (bottom number)', 'Diastólica (mínima)', 'Diastolique (le petit chiffre)', 'Diastolisch (unterer Wert)'), def: N(a[id] ?? 80), unit: MM, max: 200 });
-const ageIn = (lang: Lang, a: V, def = 40, max = 120): Input => ({ id: 'age', label: w('age', lang), def: N(a.age ?? def), unit: w('years', lang), max });
-const sexIn = (lang: Lang, a: V, kids = false): Input => ({ id: 'sex', kind: 'choice', label: w('sex', lang), def: S(a.sex ?? 'f'), options: [{ value: 'f', label: w(kids ? 'girl' : 'woman', lang) }, { value: 'm', label: w(kids ? 'boy' : 'man', lang) }] });
+const sysIn = (lang: Lang, a: V, id = 's', label?: string): Input => ({ id, label: label ?? T(lang)('Systolic (top number)', 'Sistólica (máxima)', 'Systolique (le grand chiffre)', 'Systolisch (oberer Wert)'), def: N(a[id] ?? P.exemple.valeurs.s), unit: MM, max: 300 });
+const diaIn = (lang: Lang, a: V, id = 'd', label?: string): Input => ({ id, label: label ?? T(lang)('Diastolic (bottom number)', 'Diastólica (mínima)', 'Diastolique (le petit chiffre)', 'Diastolisch (unterer Wert)'), def: N(a[id] ?? P.exemple.valeurs.d), unit: MM, max: 200 });
+const ageIn = (lang: Lang, a: V, def = P.exemple.valeurs.age, max = 120): Input => ({ id: 'age', label: w('age', lang), def: N(a.age ?? def), unit: w('years', lang), max });
+const sexIn = (lang: Lang, a: V, kids = false): Input => ({ id: 'sex', kind: 'choice', label: w('sex', lang), def: S(a.sex ?? P.exemple.valeurs.sex), options: [{ value: 'f', label: w(kids ? 'girl' : 'woman', lang) }, { value: 'm', label: w(kids ? 'boy' : 'man', lang) }] });
 const n = (x: number, lang: Lang) => formatNumber(x, 0, lang);
 const reading = (s: number, d: number, lang: Lang) => `${n(s, lang)}/${n(d, lang)}`;
 const invalid = (lang: Lang, s: number, d: number): ToolOut => ({
@@ -31,10 +31,10 @@ const invalid = (lang: Lang, s: number, d: number): ToolOut => ({
   rows: [], note: T(lang)('The systolic (top) number is always higher than the diastolic (bottom) one, and both are above zero.', 'La sistólica (máxima) siempre es mayor que la diastólica (mínima), y ambas son mayores que cero.', 'La systolique (grand chiffre) est toujours plus haute que la diastolique (petit chiffre), et les deux sont supérieures à zéro.', 'Der systolische (obere) Wert ist immer höher als der diastolische (untere), und beide sind größer als null.'),
 });
 const URGENT = (lang: Lang) => T(lang)(
-  `At ${URG.s}/${URG.d} or above, sit quietly for five minutes and measure again. If it stays this high, or with chest pain, breathlessness, weakness, blurred vision or trouble speaking, call emergency services.`,
-  `Con ${URG.s}/${URG.d} o más, siéntese cinco minutos en calma y vuelva a medir. Si sigue tan alta, o hay dolor en el pecho, falta de aire, debilidad, visión borrosa o dificultad para hablar, llame a urgencias.`,
-  `À ${URG.s}/${URG.d} ou plus, restez assis cinq minutes au calme et mesurez de nouveau. Si la tension reste aussi haute, ou en cas de douleur thoracique, d’essoufflement, de faiblesse, de vision trouble ou de trouble de la parole, appelez le 15 ou le 112.`,
-  `Ab ${URG.s}/${URG.d} fünf Minuten ruhig sitzen und erneut messen. Bleibt der Wert so hoch, oder bei Brustschmerz, Atemnot, Schwäche, Sehstörungen oder Sprachstörungen, den Notruf 112 wählen.`);
+  `Sit quietly for five minutes and measure again. Still ${URG.s}/${URG.d} or above without symptoms: call your doctor today. With chest pain, breathlessness, weakness, numbness, blurred vision or trouble speaking: call emergency services now.`,
+  `Siéntese cinco minutos en calma y vuelva a medir. Si sigue en ${URG.s}/${URG.d} o más sin síntomas, llame hoy a su médico. Con dolor en el pecho, falta de aire, debilidad, entumecimiento, visión borrosa o dificultad para hablar, llame ya a urgencias.`,
+  `Restez assis cinq minutes au calme et mesurez de nouveau. Toujours ${URG.s}/${URG.d} ou plus, sans symptôme : appelez votre médecin aujourd’hui. Avec une douleur thoracique, un essoufflement, une faiblesse, un engourdissement, une vision trouble ou un trouble de la parole : appelez tout de suite le 15 ou le 112.`,
+  `Setzen Sie sich fünf Minuten ruhig hin und messen Sie erneut. Weiterhin ${URG.s}/${URG.d} oder mehr ohne Beschwerden: noch heute die Arztpraxis anrufen. Mit Brustschmerz, Atemnot, Schwäche, Taubheit, Seh- oder Sprachstörungen: sofort den Notruf 112 wählen.`);
 
 /* ---------- adults: one reading, seven guidelines ---------- */
 function adultOut(lang: Lang, s: number, d: number, age: number, sex: 'f' | 'm'): ToolOut {
@@ -56,10 +56,10 @@ function adultOut(lang: Lang, s: number, d: number, age: number, sex: 'f' | 'm')
   const ageTxt = m ? (m.to === null ? `${n(m.from, lang)}+` : `${n(m.from, lang)}–${n(m.to, lang)}`) : '';
   const sub = avg ? t(`Average for ${who.toLowerCase()} aged ${ageTxt}: ${reading(avg[0], avg[1], 'en')} mmHg`, `Promedio de ${who.toLowerCase()} de ${ageTxt} años: ${reading(avg[0], avg[1], lang)} mmHg`, `Moyenne des ${who.toLowerCase()} de ${ageTxt} ans : ${reading(avg[0], avg[1], lang)} mmHg`, `Durchschnitt ${who} ${ageTxt} Jahre: ${reading(avg[0], avg[1], lang)} mmHg`) : undefined;
   const lowNote = low.any ? t(`Under ${LOW.s}/${LOW.d} counts as low blood pressure (NHS). Low readings without symptoms are often normal.`, `Por debajo de ${LOW.s}/${LOW.d} se considera presión baja (NHS). Sin síntomas suele ser normal.`, `Sous ${LOW.s}/${LOW.d}, on parle de tension basse (NHS). Sans symptôme, c’est souvent normal.`, `Unter ${LOW.s}/${LOW.d} gilt der Blutdruck als niedrig (NHS). Ohne Beschwerden ist das oft normal.`) : '';
-  const note = [veryHigh ? URGENT(lang) : '', lowNote, t('One reading is not a diagnosis: hypertension is confirmed on repeated measurements.', 'Una medición no es un diagnóstico: la hipertensión se confirma con mediciones repetidas.', 'Une mesure n’est pas un diagnostic : l’hypertension se confirme sur des mesures répétées.', 'Ein Messwert ist keine Diagnose: Bluthochdruck wird durch wiederholte Messungen bestätigt.')].filter(Boolean).join(' ');
+  const note = [lowNote, t('One reading is not a diagnosis: hypertension is confirmed on repeated measurements.', 'Una medición no es un diagnóstico: la hipertensión se confirma con mediciones repetidas.', 'Une mesure n’est pas un diagnostic : l’hypertension se confirme sur des mesures répétées.', 'Ein Messwert ist keine Diagnose: Bluthochdruck wird durch wiederholte Messungen bestätigt.')].filter(Boolean).join(' ');
   return {
     label: t(`Your reading ${reading(s, d, lang)} mmHg`, `Su medición ${reading(s, d, lang)} mmHg`, `Votre mesure ${reading(s, d, lang)} mmHg`, `Ihr Messwert ${reading(s, d, lang)} mmHg`),
-    value, sub,
+    value, sub, alert: veryHigh ? URGENT(lang) : undefined,
     rows: all.map((r) => [glShort(r.id, lang), catName(r.id, r.cat.key, lang) + (r.isolatedSystolic ? t(' (isolated systolic)', ' (sistólica aislada)', ' (systolique isolée)', ' (isoliert systolisch)') : ''), r.cat.level]),
     table: { caption: t('The category of your reading under each guideline, and its range (systolic / diastolic, mmHg). The higher of the two numbers decides.', 'Categoría de su medición en cada guía y su rango (sistólica / diastólica, mmHg). Decide la más alta de las dos cifras.', 'La catégorie de votre mesure selon chaque recommandation, et sa plage (systolique / diastolique, mmHg). Le plus haut des deux chiffres décide.', 'Kategorie Ihres Messwerts nach jeder Leitlinie und ihr Bereich (systolisch / diastolisch, mmHg). Der höhere der beiden Werte entscheidet.'),
       headers: [w('guideline', lang), w('category', lang), w('range', lang)], align: ['l', 'l', 'l'],
@@ -148,9 +148,8 @@ const pregTool: Maker = (lang, a) => ({
         [t('Severe range from', 'Rango grave desde', 'Zone sévère dès', 'Schwerer Bereich ab'), `${reading(PREG.severe.s, PREG.severe.d, lang)}`],
         [t('Week that separates the two diagnoses', 'Semana que separa los dos diagnósticos', 'Semaine qui sépare les deux diagnostics', 'Woche, die beide Diagnosen trennt'), n(PREG.weeks, lang)],
       ],
-      note: r.severe
-        ? t('A reading in the severe range in pregnancy needs care the same day: call your maternity unit or emergency services.', 'Una cifra en rango grave durante el embarazo requiere atención el mismo día: llame a su maternidad o a urgencias.', 'Une tension dans la zone sévère pendant la grossesse demande un avis le jour même : appelez la maternité ou le 15.', 'Ein Wert im schweren Bereich in der Schwangerschaft braucht noch am selben Tag ärztliche Hilfe: Kreißsaal oder Notruf 112 anrufen.')
-        : r.raised
+      alert: r.severe ? t('A reading in the severe range in pregnancy needs care the same day: call your maternity unit or emergency services.', 'Una cifra en rango grave durante el embarazo requiere atención el mismo día: llame a su maternidad o a urgencias.', 'Une tension dans la zone sévère pendant la grossesse demande un avis le jour même : appelez la maternité ou le 15.', 'Ein Wert im schweren Bereich in der Schwangerschaft braucht noch am selben Tag ärztliche Hilfe: Kreißsaal oder Notruf 112 anrufen.') : undefined,
+      note: r.severe ? undefined : r.raised
           ? t('A raised reading in pregnancy is checked again within hours or days by your midwife or doctor, with a urine test for protein.', 'Una cifra elevada en el embarazo se vuelve a medir en horas o días con su matrona o médico, junto con un análisis de proteínas en orina.', 'Une tension élevée pendant la grossesse se recontrôle dans les heures ou les jours chez la sage-femme ou le médecin, avec une recherche de protéines dans les urines.', 'Ein erhöhter Wert in der Schwangerschaft wird innerhalb von Stunden oder Tagen bei Hebamme oder Ärztin kontrolliert, mit Eiweißtest im Urin.')
           : t('Below the threshold. Headache, vision problems or sudden swelling still deserve a call to your midwife or doctor.', 'Por debajo del umbral. Dolor de cabeza, problemas de visión o hinchazón repentina merecen igualmente una llamada a su matrona o médico.', 'Sous le seuil. Maux de tête, troubles de la vue ou gonflement soudain méritent tout de même un appel à la sage-femme ou au médecin.', 'Unter der Grenze. Kopfschmerz, Sehstörungen oder plötzliche Schwellungen sind trotzdem ein Grund, Hebamme oder Ärztin anzurufen.'),
     };

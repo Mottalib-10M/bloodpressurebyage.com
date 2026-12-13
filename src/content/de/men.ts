@@ -44,7 +44,7 @@ ${h.table(['Alter', 'Mittelwert', 'Anteil mit Hypertonie (US-Definition)', 'Stuf
 <p>Viele Männer lassen ihren Blutdruck jahrelang nicht messen, weil sie keinen Grund sehen, in die Praxis zu gehen. Dabei gibt es mehr Gelegenheiten, als man denkt: die Untersuchung beim Betriebsarzt, die Blutspende, bei der vor jeder Spende gemessen wird, der Check-up beim Hausarzt, die Apotheke um die Ecke. Ein einzelner Wert dort ist keine Diagnose. Liegt er aber über ${h.mmHg(h.lo('esh2023', 'highnormal').s!, h.lo('esh2023', 'highnormal').d!)}, ist das ein guter Anlass, eine Woche lang zu Hause nach Schema zu messen, wie es die Seite ${h.a('home-measurement', 'Blutdruck richtig messen')} beschreibt, und das Protokoll mitzunehmen.</p>
 ${h.box('Keine Beschwerden heißt nicht kein Bluthochdruck', `<p>Die meisten Männer mit erhöhten Werten fühlen sich gesund. Bei ${h.mmHg(h.P.urgent.s, h.P.urgent.d)} oder mehr zusammen mit Brustschmerz, Atemnot, Lähmung oder Sehstörung zählt dagegen jede Minute: Notruf 112.</p>`)}
 <p>Wie die Werte bei Frauen verlaufen, zeigt die Seite ${h.a('women', 'Blutdruck bei Frauen')}; ab welchem Wert Bluthochdruck behandelt wird, die Seite ${h.a('high', 'Bluthochdruck: Werte und Stufen')}.</p>
-<p>Quellen: ${h.src('survey')}; ${h.src('prevalence')}; ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('accaha2017')}.</p>
+<p>Quellen: ${h.src('survey')}; ${h.src('prevalence')}; ${h.src('esh2023')}; ${h.src('esc2024')}; ${h.src('aha2025')}.</p>
 `;
   },
 });

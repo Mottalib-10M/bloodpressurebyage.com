@@ -7,7 +7,7 @@ const l = (en: string, es: string, fr: string, de: string): L4 => ({ en, es, fr,
 export const GUIDELINE_NAME: Record<string, L4> = {
   esc2024: l('ESC 2024 (Europe)', 'ESC 2024 (Europa)', 'ESC 2024 (Europe)', 'ESC 2024 (Europa)'),
   esh2023: l('ESH 2023 (Europe)', 'ESH 2023 (Europa)', 'ESH 2023 (Europe)', 'ESH 2023 (Europa)'),
-  accaha: l('ACC/AHA 2017 (United States)', 'ACC/AHA 2017 (Estados Unidos)', 'ACC/AHA 2017 (États-Unis)', 'ACC/AHA 2017 (USA)'),
+  accaha: l('AHA/ACC 2025 (United States)', 'AHA/ACC 2025 (Estados Unidos)', 'AHA/ACC 2025 (États-Unis)', 'AHA/ACC 2025 (USA)'),
   nice: l('NICE NG136 (United Kingdom)', 'NICE NG136 (Reino Unido)', 'NICE NG136 (Royaume-Uni)', 'NICE NG136 (Vereinigtes Königreich)'),
   china2024: l('China 2024', 'China 2024', 'Chine 2024', 'China 2024'),
   jsh2019: l('JSH 2025 (Japan)', 'JSH 2025 (Japón)', 'JSH 2025 (Japon)', 'JSH 2025 (Japan)'),
@@ -17,7 +17,7 @@ export const GUIDELINE_NAME: Record<string, L4> = {
 export const GUIDELINE_SHORT: Record<string, L4> = {
   esc2024: l('ESC 2024', 'ESC 2024', 'ESC 2024', 'ESC 2024'),
   esh2023: l('ESH 2023', 'ESH 2023', 'ESH 2023', 'ESH 2023'),
-  accaha: l('ACC/AHA', 'ACC/AHA', 'ACC/AHA', 'ACC/AHA'),
+  accaha: l('AHA/ACC', 'AHA/ACC', 'AHA/ACC', 'AHA/ACC'),
   nice: l('NICE', 'NICE', 'NICE', 'NICE'),
   china2024: l('China 2024', 'China 2024', 'Chine 2024', 'China 2024'),
   jsh2019: l('JSH 2025', 'JSH 2025', 'JSH 2025', 'JSH 2025'),

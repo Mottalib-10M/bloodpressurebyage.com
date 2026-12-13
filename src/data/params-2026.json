@@ -1,7 +1,7 @@
 {
  "_lisezmoi": "Tous les seuils du site vivent ici, jamais en dur dans une page (RECETTE-SITE.md §4). Chaque catégorie : bornes basses s (systolique) et d (diastolique) en mmHg ; null = la catégorie ne s'atteint pas par ce chiffre. Une mesure prend la catégorie la plus haute atteinte par l'un des deux chiffres (règle écrite par chaque recommandation). op 'gt' = strictement supérieur.",
  "year": 2026,
- "retrieved_at": "2026-10-31",
+ "retrieved_at": "2026-12-13",
  "valid_from": "2026-01-01",
  "valid_to": "2026-12-31",
  "guidelines": {
@@ -110,9 +110,9 @@
    "note": "Tableau lu dans la synthèse ERA de l’ESH 2023 (PMC11139525) ; seuils à domicile ≥ 135/85 lus dans ESC/ESH 2018, identiques à ESC 2024 et Chine 2024."
   },
   "accaha": {
-   "year": 2017,
+   "year": 2025,
    "region": "us",
-   "source": "accaha2017",
+   "source": "aha2025",
    "cats": [
     {
      "key": "normal",
@@ -146,7 +146,7 @@
      "op": "gt"
     }
    ],
-   "note": "Catégories de 2017 reprises à l’identique par la recommandation AHA/ACC 2025 (Jones et al., JACC 2025;86:1567, PMID 40815242) ; « severe hypertension » > 180/120 (strict) dans la 2025."
+   "note": "Tableau 4 de la recommandation AHA/ACC 2025, qui « retire et remplace » celle de 2017, catégories inchangées (relu le 13/12/2026 sur ahajournals.org) ; severe > 180 et/ou > 120 (strict) : tableau de l’AHA."
   },
   "nice": {
    "year": 2019,
@@ -376,17 +376,8 @@
     "de": "ESH-Leitlinie 2023 zur Behandlung der arteriellen Hypertonie (J Hypertens 2023;41:1874)"
    }
   },
-  "accaha2017": {
-   "url": "https://pubmed.ncbi.nlm.nih.gov/29133356/",
-   "label": {
-    "en": "2017 ACC/AHA Guideline for high blood pressure in adults (Hypertension 2018;71:e13)",
-    "es": "Guía ACC/AHA 2017 sobre presión arterial alta en adultos (Hypertension 2018;71:e13)",
-    "fr": "Recommandation ACC/AHA 2017 sur l’hypertension de l’adulte (Hypertension 2018;71:e13)",
-    "de": "ACC/AHA-Leitlinie 2017 zu Bluthochdruck bei Erwachsenen (Hypertension 2018;71:e13)"
-   }
-  },
   "aha2025": {
-   "url": "https://pubmed.ncbi.nlm.nih.gov/40815242/",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356",
    "label": {
     "en": "2025 AHA/ACC High Blood Pressure Guideline (J Am Coll Cardiol 2025;86:1567)",
     "es": "Guía AHA/ACC 2025 sobre presión arterial alta (J Am Coll Cardiol 2025;86:1567)",
@@ -528,13 +519,25 @@
     "fr": "CDC : mesurer sa tension à domicile",
     "de": "CDC: Blutdruck zu Hause messen"
    }
+  },
+  "aha-911": {
+   "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/when-to-call-911-for-high-blood-pressure",
+   "label": {
+    "en": "American Heart Association: When to call 911 for high blood pressure",
+    "es": "American Heart Association: cuándo llamar a urgencias por presión alta (en inglés)",
+    "fr": "American Heart Association : quand appeler les urgences pour une tension très élevée (en anglais)",
+    "de": "American Heart Association: Wann bei hohem Blutdruck den Notruf wählen (englisch)"
+   }
   }
  },
  "urgent": {
   "s": 180,
   "d": 120,
-  "source": "nice",
-  "note": "NICE : sévère ≥ 180 ou ≥ 120 ; AHA/ACC 2025 : severe > 180/120."
+  "source": [
+   "nice",
+   "aha-911"
+  ],
+  "note": "NICE NG136 : sévère ≥ 180/120 ; AHA : au-dessus de 180/120, reprendre la mesure ; sans symptôme, contacter son soignant dès que possible ; avec symptômes, urgences (lu le 13/12/2026)."
  },
  "low": {
   "s": 90,
@@ -842,5 +845,19 @@
    "esc2024",
    "cdc-measure"
   ]
+ },
+ "exemple": {
+  "description": {
+   "en": "Example: a 40-year-old woman at 120/80",
+   "es": "Ejemplo: una mujer de 40 años con 120/80",
+   "fr": "Exemple : une femme de 40 ans à 120/80",
+   "de": "Beispiel: eine 40-jährige Frau mit 120/80"
+  },
+  "valeurs": {
+   "s": 120,
+   "d": 80,
+   "age": 40,
+   "sex": "f"
+  }
  }
 }

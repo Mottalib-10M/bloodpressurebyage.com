@@ -71,7 +71,7 @@ describe('published category tables', () => {
     expect(key('esh2023', 180, 80)).toBe('grade3');
     expect(key('esh2023', 150, 110)).toBe('grade3');
   });
-  it('ACC/AHA 2017: elevated is systolic only, stage 1 from 130/80, stage 2 from 140/90', () => {
+  it('AHA/ACC 2025: elevated is systolic only, stage 1 from 130/80, stage 2 from 140/90', () => {
     expect(key('accaha', 119, 79)).toBe('normal');
     expect(key('accaha', 125, 79)).toBe('elevated');
     expect(key('accaha', 115, 80)).toBe('stage1');
@@ -103,7 +103,7 @@ describe('published category tables', () => {
     expect(key('who2021', 139, 89)).toBe('below');
     expect(key('who2021', 139, 90)).toBe('hypertension');
   });
-  it('one reading, seven guidelines: 135/85 is high only for ACC/AHA', () => {
+  it('one reading, seven guidelines: 135/85 is high only for AHA/ACC', () => {
     const r = classifyAll(135, 85);
     expect(r).toHaveLength(7);
     expect(r.filter((x) => x.cat.level >= 3).map((x) => x.id)).toEqual(['accaha']);

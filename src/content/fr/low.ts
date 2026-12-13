@@ -24,7 +24,7 @@ export default definePage({
   body: (h) => {
     const c = (s: number, d: number) => `${h.dec(s / 10)}/${h.dec(d / 10)}`;
     return `
-<h2>Un repère, pas une maladie</h2>
+<h2>La tension basse : un repère, pas une maladie</h2>
 <p>Le chiffre de ${c(h.LOW.s, h.LOW.d)} n’est pas une frontière médicale comme ${c(h.lo('esh2023', 'grade1').s!, h.lo('esh2023', 'grade1').d!)} pour l’hypertension. C’est un repère pratique, que le NHS britannique emploie pour dire qu’une tension est basse. Les recommandations européennes et américaines, centrées sur le risque cardiovasculaire, n’ont pas de catégorie « tension basse » : pour elles, une tension de ${c(100, 65)} est simplement optimale ou normale. Une tension basse peut même être le signe d’un cœur et de vaisseaux en bonne forme.</p>
 ${h.mini('bp', { t: 'Votre tension est-elle sous le repère de la tension basse ?', p: ['s', 'd'], d: { s: 92, d: 58, age: 28, sex: 'f' } })}
 <p>La médecine s’intéresse donc moins au chiffre qu’à ce qu’il provoque. Une personne à ${c(88, 56)} qui court son footing sans gêne ne relève d’aucune prise en charge. Une personne à ${c(105, 65)} qui tombe en se levant, parce que sa tension habituelle est de ${c(145, 85)}, a un vrai problème de tension basse.</p>

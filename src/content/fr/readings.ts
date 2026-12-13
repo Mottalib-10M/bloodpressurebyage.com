@@ -44,7 +44,7 @@ ${h.readingTable(124, 92, 'Mesure de 124/92 mmHg selon les sept recommandations'
 <p>Le troisième nombre de l’écran est le pouls, en battements par minute. Il n’a pas de lien direct avec la tension : on peut avoir un pouls rapide et une tension basse, ou l’inverse. Beaucoup d’appareils affichent aussi un symbole de rythme irrégulier, un indicateur de mouvement ou un pictogramme de brassard mal serré. Une mesure accompagnée de l’un de ces messages ne se compare pas aux seuils : on se repose quelques minutes et on recommence.</p>
 <p>Une lecture isolée, même bien faite, ne dit pas grand-chose. La tension bouge avec la respiration, la parole, la digestion, l’heure de la journée. Les catégories des ${h.a('guidelines', 'recommandations')} s’appliquent à des moyennes : plusieurs mesures au cabinet, ou une série d’${h.a('home-measurement', 'automesures')} sur plusieurs jours, avec des seuils plus bas à domicile. Pour situer vos valeurs dans les catégories, la page ${h.a('normal', 'tension artérielle normale')} les reprend une à une.</p>
 ${h.box('Trois chiffres à recopier, pas deux', `<p>Notez la systolique, la diastolique et le pouls, avec la date, l’heure et le bras utilisé. Ce relevé brut, sans arrondi ni conversion, est ce qui aide le plus votre médecin ou votre infirmier à lire vos mesures.</p>`)}
-<p>Sources : ${h.src('esh2023')} ; ${h.src('esc2024')} ; ${h.src('accaha2017')} ; ${h.src('nhs-test')}.</p>
+<p>Sources : ${h.src('esh2023')} ; ${h.src('esc2024')} ; ${h.src('aha2025')} ; ${h.src('nhs-test')}.</p>
 `;
   },
 });
