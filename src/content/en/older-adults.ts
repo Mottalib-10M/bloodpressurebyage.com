@@ -27,7 +27,7 @@ export default definePage({
   ],
   body: (h) => `
 <h2>Why the thresholds do not move with age</h2>
-<p>Older blood pressure charts often listed a higher normal value for each decade, and the idea survives in the "100 plus your age" rule. Guidelines dropped it long ago, because long-term studies showed that the risk of stroke and heart failure linked to a given reading does not shrink with age. If anything, the absolute risk grows, because older people have more events. A systolic of ${h.lo('esh2023', 'grade1').s} at 75 is not "normal for your age"; it is a reading that most people of 75 share, which is a different statement.</p>
+<p>Older blood pressure charts often listed a higher normal value for each decade, and the idea survives in the "100 plus your age" rule. Guidelines dropped it long ago, because long-term studies showed that the risk of stroke and heart failure linked to a given reading does not shrink with age. If anything, the absolute risk grows, because older people have more events. A systolic of ${h.lo('esh2023', 'grade1').s} at 75 is not "normal for your age"; it is a reading that many people of 75 share, which is a different statement.</p>
 <p>So the classification is identical at 60, 70 and 80. What the guidelines adjust is what happens next: how quickly to treat, how far to lower the pressure, and how carefully to watch for side effects.</p>
 ${h.mini('bp', { t: 'Classify a reading at your age', p: ['s', 'd', 'age'], d: { s: 146, d: 78, age: 74, sex: 'f' } })}
 <h2>What the averages show after 60</h2>
