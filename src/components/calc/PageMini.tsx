@@ -40,7 +40,7 @@ export default function PageMini({ kind, href, arg, lang = 'en' }: Props) {
           <p className="text-sm font-medium text-navy-700">{out.label}</p>
           <p className="tabular-nums mt-1 text-3xl font-bold leading-tight text-navy-900 [overflow-wrap:break-word]">{out.value}</p>
           {out.alert && <p data-alerte role="note" className="mt-2 border-s-4 border-amber-500 ps-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
-          <Rows rows={out.rows.slice(0, 4).map(([l, x]) => [l, x])} />
+          <Rows rows={out.rows.map(([l, x]) => [l, x])} />
         </div>
       </div>
       {href && <a href={href} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{a.c ?? OPEN[lang]} →</a>}

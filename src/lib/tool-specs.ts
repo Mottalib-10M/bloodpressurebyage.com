@@ -61,6 +61,7 @@ function adultOut(lang: Lang, s: number, d: number, age: number, sex: 'f' | 'm')
     label: t(`Your reading ${reading(s, d, lang)} mmHg`, `Su medición ${reading(s, d, lang)} mmHg`, `Votre mesure ${reading(s, d, lang)} mmHg`, `Ihr Messwert ${reading(s, d, lang)} mmHg`),
     value, sub, alert: veryHigh ? URGENT(lang) : undefined,
     rows: all.map((r) => [glShort(r.id, lang), catName(r.id, r.cat.key, lang) + (r.isolatedSystolic ? t(' (isolated systolic)', ' (sistólica aislada)', ' (systolique isolée)', ' (isoliert systolisch)') : ''), r.cat.level]),
+    rowsInTable: true,
     table: { caption: t('The category of your reading under each guideline, and its range (systolic / diastolic, mmHg). The higher of the two numbers decides.', 'Categoría de su medición en cada guía y su rango (sistólica / diastólica, mmHg). Decide la más alta de las dos cifras.', 'La catégorie de votre mesure selon chaque recommandation, et sa plage (systolique / diastolique, mmHg). Le plus haut des deux chiffres décide.', 'Kategorie Ihres Messwerts nach jeder Leitlinie und ihr Bereich (systolisch / diastolisch, mmHg). Der höhere der beiden Werte entscheidet.'),
       headers: [w('guideline', lang), w('category', lang), w('range', lang)], align: ['l', 'l', 'l'],
       rows: all.map((r) => [glName(r.id, lang), catName(r.id, r.cat.key, lang), rangeOf(guideline(r.id).cats, r.index, lang)]) },
