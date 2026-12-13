@@ -5,13 +5,13 @@ type L4 = Record<Lang, string>;
 const l = (en: string, es: string, fr: string, de: string): L4 => ({ en, es, fr, de });
 
 export const GUIDELINE_NAME: Record<string, L4> = {
-  esc2024: l('ESC 2024 (Europe)', 'ESC 2024 (Europa)', 'ESC 2024 (Europe)', 'ESC 2024 (Europa)'),
-  esh2023: l('ESH 2023 (Europe)', 'ESH 2023 (Europa)', 'ESH 2023 (Europe)', 'ESH 2023 (Europa)'),
-  accaha: l('AHA/ACC 2025 (United States)', 'AHA/ACC 2025 (Estados Unidos)', 'AHA/ACC 2025 (États-Unis)', 'AHA/ACC 2025 (USA)'),
-  nice: l('NICE NG136 (United Kingdom)', 'NICE NG136 (Reino Unido)', 'NICE NG136 (Royaume-Uni)', 'NICE NG136 (Vereinigtes Königreich)'),
-  china2024: l('China 2024', 'China 2024', 'Chine 2024', 'China 2024'),
-  jsh2019: l('JSH 2025 (Japan)', 'JSH 2025 (Japón)', 'JSH 2025 (Japon)', 'JSH 2025 (Japan)'),
-  who2021: l('WHO 2021 (worldwide)', 'OMS 2021 (mundial)', 'OMS 2021 (monde)', 'WHO 2021 (weltweit)'),
+  esc2024: l('Europe, cardiologists (ESC 2024)', 'Europa, cardiólogos (ESC 2024)', 'Europe, cardiologues (ESC 2024)', 'Europa, Kardiologie (ESC 2024)'),
+  esh2023: l('Europe, hypertension society (ESH 2023)', 'Europa, sociedad de hipertensión (ESH 2023)', 'Europe, société d’hypertension (ESH 2023)', 'Europa, Hypertonie-Gesellschaft (ESH 2023)'),
+  accaha: l('United States (AHA/ACC 2025)', 'Estados Unidos (AHA/ACC 2025)', 'États-Unis (AHA/ACC 2025)', 'USA (AHA/ACC 2025)'),
+  nice: l('United Kingdom (NICE NG136)', 'Reino Unido (NICE NG136)', 'Royaume-Uni (NICE NG136)', 'Großbritannien (NICE NG136)'),
+  china2024: l('China (2024)', 'China (2024)', 'Chine (2024)', 'China (2024)'),
+  jsh2019: l('Japan (JSH 2025)', 'Japón (JSH 2025)', 'Japon (JSH 2025)', 'Japan (JSH 2025)'),
+  who2021: l('World (WHO 2021)', 'Mundo (OMS 2021)', 'Monde (OMS 2021)', 'Welt (WHO 2021)'),
 };
 /** Short name, for narrow table columns. */
 export const GUIDELINE_SHORT: Record<string, L4> = {
@@ -39,7 +39,7 @@ const C: Record<string, L4> = {
   'accaha.stage1': l('Stage 1 hypertension', 'Hipertensión estadio 1', 'Hypertension stade 1', 'Hypertonie Stadium 1'),
   'accaha.stage2': l('Stage 2 hypertension', 'Hipertensión estadio 2', 'Hypertension stade 2', 'Hypertonie Stadium 2'),
   'accaha.severe': l('Severe hypertension', 'Hipertensión grave', 'Hypertension sévère', 'Schwere Hypertonie'),
-  'nice.below': l('Below the hypertension threshold', 'Por debajo del umbral de hipertensión', 'Sous le seuil d’hypertension', 'Unter der Hypertonie-Schwelle'),
+  'nice.below': l('Below the high blood pressure line', 'Por debajo del límite de hipertensión', 'Sous le seuil d’hypertension', 'Unter der Bluthochdruck-Grenze'),
   'nice.stage1': l('Stage 1 hypertension', 'Hipertensión estadio 1', 'Hypertension stade 1', 'Hypertonie Stadium 1'),
   'nice.stage2': l('Stage 2 hypertension', 'Hipertensión estadio 2', 'Hypertension stade 2', 'Hypertonie Stadium 2'),
   'nice.severe': l('Severe hypertension', 'Hipertensión grave', 'Hypertension sévère', 'Schwere Hypertonie'),
@@ -54,7 +54,7 @@ const C: Record<string, L4> = {
   'jsh2019.grade1': l('Grade I hypertension', 'Hipertensión grado I', 'Hypertension grade I', 'Hypertonie Grad I'),
   'jsh2019.grade2': l('Grade II hypertension', 'Hipertensión grado II', 'Hypertension grade II', 'Hypertonie Grad II'),
   'jsh2019.grade3': l('Grade III hypertension', 'Hipertensión grado III', 'Hypertension grade III', 'Hypertonie Grad III'),
-  'who2021.below': l('Below the hypertension threshold', 'Por debajo del umbral de hipertensión', 'Sous le seuil d’hypertension', 'Unter der Hypertonie-Schwelle'),
+  'who2021.below': l('Below the high blood pressure line', 'Por debajo del límite de hipertensión', 'Sous le seuil d’hypertension', 'Unter der Bluthochdruck-Grenze'),
   'who2021.hypertension': l('Hypertension', 'Hipertensión', 'Hypertension', 'Hypertonie'),
 };
 export const catName = (gid: string, key: string, lang: Lang): string => {

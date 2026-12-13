@@ -26,7 +26,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
     <div class="mx-auto max-w-6xl px-4 pb-6 pt-6">
       <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       <p class="mt-2 text-base text-white sm:text-lg">{x.intro}</p>
-      <div data-outil data-chrome class="mt-4 rounded-xl border-t-[6px] border-second bg-white text-navy-900"><Tool kind="bp" idPrefix="home" lang={lang} /></div>
+      <div id="tool" data-outil data-chrome class="mt-4 scroll-mt-24 rounded-xl border-t-[6px] border-second bg-white text-navy-900"><Tool kind="bp" idPrefix="home" lang={lang} /></div>
       <p class="mt-3 text-sm text-white">{x.trust} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('about', lang)} class="underline">{label('about', lang)}</a></p>
     </div>
   </section>
@@ -44,7 +44,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
     <Fragment set:html={h.compareTable()} />
   </section>
 
-  <Body html={x.body(h)} path={path} lang={lang} />
+  <Body html={x.body(h)} path={path} lang={lang} tool="bp" />
 
   <section class="mt-10" data-chrome>
     <h2 class="font-serif text-2xl font-bold text-navy-900">{x.pagesTitle}</h2>

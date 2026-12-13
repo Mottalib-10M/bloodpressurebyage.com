@@ -157,3 +157,4 @@ main details h2 { border-bottom: 0; padding-bottom: 0; }
 .prose h2 { border-top: 0; padding-top: 0; margin-top: 1.9em; }
 /* Longs composés allemands (Schwangerschaftsbluthochdruck) dans les textes, tableaux et listes. */
 :lang(de) :is(p, li, td, th, dt, dd, summary, label, caption) { hyphens: auto; overflow-wrap: break-word; }
+:lang(de) :is([data-outil], [data-mini], .hero) :is(h1, p, td) { hyphens: manual; }

@@ -5,5 +5,6 @@ import { route, type Locale } from '../i18n/routes';
 interface Props { kind: string; arg?: Record<string, number | string>; idPrefix?: string; lang: Locale }
 const { kind, arg, idPrefix = 't', lang } = Astro.props;
 const methodHref = route('method', lang);
+const nextHref = route('home-measurement', lang);
 ---
-<SpecTool client:load kind={kind} lang={lang} arg={arg ? JSON.stringify(arg) : undefined} methodHref={methodHref} idPrefix={idPrefix} />
+<SpecTool client:load kind={kind} lang={lang} arg={arg ? JSON.stringify(arg) : undefined} methodHref={methodHref} nextHref={nextHref} idPrefix={idPrefix} />
