@@ -10,7 +10,7 @@ const CORE: Record<Locale, Record<string, string>> = {
 };
 export const GROUPS: Array<{ id: Group; label: Record<Locale, string> }> = [
   { id: 'values', label: { en: 'Normal values', es: 'Valores normales', fr: 'Valeurs normales', de: 'Normalwerte' } },
-  { id: 'people', label: { en: 'By age and sex', es: 'Por edad y sexo', fr: 'Par âge et sexe', de: 'Nach Alter und Geschlecht' } },
+  { id: 'people', label: { en: 'By age and sex', es: 'Por edad y sexo', fr: 'Par âge et sexe', de: 'Alter, Geschlecht' } },
   { id: 'conditions', label: { en: 'High, low, pregnancy', es: 'Alta, baja, embarazo', fr: 'Haute, basse, grossesse', de: 'Hoch, niedrig, Schwangerschaft' } },
 ];
 export const label = (id: string, lang: Locale = 'en') => CORE[lang][id] ?? guideById(id)?.[lang]?.nav ?? guideById(id)?.en.nav ?? id;
