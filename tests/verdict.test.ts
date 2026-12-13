@@ -11,7 +11,7 @@ describe('verdict in plain words', () => {
       if (htn.length && htn.length < 7) expect(htn, `${s}/${d}`).toEqual(['accaha']);
     }
   });
-  it.each([[152, 84, 'High'], [138, 88, 'A little high'], [128, 78, 'Not high, close to the upper limit'], [112, 66, 'Normal'], [88, 56, 'Low'], [186, 100, 'Very high']])('%i/%i → %s', (s, d, v) => expect(run(s, d).value).toBe(v));
+  it.each([[152, 84, 'High'], [138, 88, 'Between normal and high'], [128, 78, 'Not high, just above normal'], [112, 66, 'Normal'], [88, 56, 'Low'], [186, 100, 'Very high']])('%i/%i → %s', (s, d, v) => expect(run(s, d).value).toBe(v));
   it('says which number is too high, and sends to emergency services only with symptoms', () => {
     expect(run(152, 84).sub).toContain('top number (152)'); expect(run(130, 94).sub).toContain('bottom number (94)');
     for (const l of ['en', 'es', 'fr', 'de'] as const) expect(run(186, 100, l).alert).toBeTruthy();
